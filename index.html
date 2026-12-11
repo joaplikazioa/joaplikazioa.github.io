@@ -46,6 +46,7 @@ nav a.on{background:#26324f;color:#fff}
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chk span{border-radius:10px;padding:4px 9px;font-weight:700;font-size:14px;background:#202b45;color:#a7b0c4}
 .chk .y{background:#1f8a8a;color:#fff}.chk .n{background:var(--acc);color:#fff}
 .cmsg{margin-top:6px;font-size:16px;min-height:24px}
+.lis{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.lis button{background:#202b45;border-color:#3f4b68;color:#f3f5f9;font-weight:600}.lis button:first-child{background:var(--acc);border-color:var(--acc)}.next{cursor:pointer}
 @media(max-width:640px){nav{order:3;flex:1 1 100%}header{position:static}}
 </style>
 <header><div class="wrap">
@@ -96,7 +97,7 @@ section.v{display:none}section.v.on{display:block}
 <section class="v" id="v-practicar">
   <div class="band"><div class="wrap">
     <div class="stage">
-      <div class="now"><div id="nowDg"></div><div><div class="lbl">Ahora</div><div class="cname" id="nowName">Em</div><div class="ces" id="nowEs"></div><div class="status" id="status">Pulsa Empezar o la barra espaciadora</div><div class="chk" id="pChk"></div><div class="cmsg" id="pMsg"></div></div></div>
+      <div class="now"><div id="nowDg"></div><div><div class="lbl">Ahora</div><div class="cname" id="nowName">Em</div><div class="ces" id="nowEs"></div><div class="status" id="status">Pulsa Empezar o la barra espaciadora</div><div class="lis"><button id="pL">▶ Escuchar</button><button id="pA">Nota a nota</button></div><div class="chk" id="pChk"></div><div class="cmsg" id="pMsg"></div></div></div>
       <div>
         <div class="next"><div id="nextDg"></div><div><span class="lbl">Siguiente</span><b id="nextName">Am</b><span class="lbl" id="cnt">0 cambios</span></div></div>
         <div class="pat" id="pat"></div>
@@ -328,7 +329,7 @@ function frame(){if(!run)return;let e;while(run.ev.length&&run.ev[0].t<=AC.curre
    const left=Math.ceil((spc-st%spc)/2);$('status').textContent=left<=1&&spc>2?'¡Cambia ya!':'Tiempo '+(Math.floor(st/2)%4+1);drawPat(st%8)}}
  requestAnimationFrame(frame)}
 $('go').onclick=()=>run?stop():start();
-$('nowDg').onclick=()=>shown.now&&strum(shown.now);
+$('nowDg').onclick=()=>shown.now&&strum(shown.now);$('pL').onclick=()=>shown.now&&strum(shown.now);$('pA').onclick=()=>shown.now&&arpeggio(shown.now);$('nextDg').onclick=()=>shown.next&&strum(shown.next);
 
 /* minute changes */
 let mm=null;
