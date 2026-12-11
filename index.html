@@ -52,7 +52,7 @@ nav a.on{background:#26324f;color:#fff}
 <header><div class="wrap">
   <div class="brand"><img src="icon-192.png" alt="" width="34" height="34" style="border-radius:9px">JO!</div>
   <nav id="nav">
-    <a href="#practicar">Practicar</a><a href="#lecciones">Lecciones</a><a href="#acordes">Acordes</a><a href="#afinador">Afinador</a><a href="#juego">Juego</a>
+    <a href="#empieza">Empieza</a><a href="#practicar">Practicar</a><a href="#lecciones">Lecciones</a><a href="#acordes">Acordes</a><a href="#afinador">Afinador</a><a href="#juego">Juego</a>
   </nav>
   <button id="inst" hidden>Instalar</button><div class="seg" role="group" aria-label="Instrumento"><button id="i-guitarra" data-i="guitarra">Guitarra</button><button id="i-ukelele" data-i="ukelele">Ukelele</button></div>
 </div><div class="hint" id="hint" hidden>En iPhone o iPad: toca el botón Compartir de Safari y elige «Añadir a pantalla de inicio».</div></header>
@@ -94,6 +94,26 @@ section.v{display:none}section.v.on{display:block}
 .rec{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rec span{background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px}
 @media(max-width:820px){.stage,.min{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
 </style>
+<style>
+.gd{padding-top:26px;padding-bottom:40px}.gd>p{color:var(--mut);max-width:68ch;margin:8px 0 0}
+.gfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;background:var(--wood);color:#f3f5f9;border-radius:22px;padding:18px;margin:18px 0;--board:#4a2c22;--fret:#a8927f;--str:#e3d6ca;--ink2:#efe4da;--mut:#a7b0c4}
+.gfig svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}.gfig .fn{font-size:11px}.leg{counter-reset:l;list-style:none;padding:0;margin:12px 0 0}.leg li{counter-increment:l;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;margin:7px 0;color:#d9dfea;font-size:15px}.leg li::before{content:counter(l,upper-alpha);width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}.leg li::before{background:#2a9d9d}.leg b{color:#fff}.gfig .mkc{fill:#2a9d9d}.gfig .ln{stroke:#5bc0c0}.gfig .an{fill:#f3f5f9;font-size:11px}.gfig .ln{stroke:#e07b39;stroke-width:1}.gfig .fnm{fill:#a7b0c4;font-size:10px;text-anchor:middle;dominant-baseline:central}
+.gfig h3{font-size:22px;margin-bottom:8px}.gfig p{margin:6px 0;color:#d9dfea}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.gc{background:var(--card);border-radius:18px;padding:18px}.gc h3{font-size:20px;margin-bottom:8px}.gc p,.gc li{color:var(--mut);margin:6px 0}.gc b{color:var(--ink)}
+.fg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fg span{display:flex;align-items:center;gap:6px;font-size:15px}.fg i{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.gmini{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.gmini button{width:86px;background:none;border:0;padding:0;min-height:0;font-weight:700;color:var(--ink)}.gmini .dg{width:100%}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;margin:10px 0}.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--wood);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps a{color:var(--acc);font-weight:600}
+@media(max-width:720px){.gfig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="v" id="v-empieza"><div class="wrap gd">
+  <h2>Empieza aquí</h2>
+  <p>Cinco minutos para entender los diagramas y saber qué hacer con cada mano. Las letras turquesas del diagrama explican cada elemento; los números naranjas son siempre los dedos. Toca cualquier diagrama para oírlo.</p>
+  <div class="gfig"><div id="gFig"></div><div id="gTxt"></div></div>
+  <div class="gcards" id="gCards"></div>
+</div></section>
+
 <section class="v" id="v-practicar">
   <div class="band"><div class="wrap">
     <div class="stage">
@@ -432,12 +452,53 @@ $('qo').onclick=e=>{const b=e.target.closest('button');if(!b||qlock)return;qlock
  setTimeout(newQ,ok?900:1900)};
 $('qm').onclick=e=>{const m=e.target.dataset.m;if(!m)return;qm=m;qs=0;document.querySelectorAll('#qm button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));newQ()};
 
+/* ---------- guide ---------- */
+function annot(n){const ins=I(),ch=ins.chords[n],N=ins.midi.length,sp=24,fs=28,top=34,L=20,R=L+(N-1)*sp,H=top+5*fs+26;
+ const inner=diag(n).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');const leg=[];
+ const mk=(x1,y1,x2,y2,t)=>{leg.push(t);const k=leg.length;return `<line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x2}" cy="${y2}" r="9" class="mkc"/><text class="fn" x="${x2}" y="${y2}">${'ABCDEFG'[k-1]}</text>`};
+ let a='';for(let f=1;f<=5;f++)a+=`<text class="fnm" x="${L-11}" y="${top+(f-.5)*fs}">${f}</text>`;
+ const op=ch.f.lastIndexOf(0),mu=ch.f.indexOf(-1);let dot=-1;ch.f.forEach((f,i)=>{if(f>0)dot=i});
+ if(mu>=0)a+=mk(L+mu*sp,top-14,L-24,top-26,'<b>×</b> Esta cuerda no se toca.');
+ if(op>=0)a+=mk(L+op*sp+5,top-17,R+26,top-26,'<b>○</b> Cuerda al aire: suena sin pisarla.');
+ a+=mk(L-2,top-2,L-26,top+2,'<b>Cejuela</b>: la barra blanca de arriba, donde empieza el mástil.');
+ if(dot>=0){const y=top+(ch.f[dot]-.5)*fs;a+=mk(L+dot*sp+10,y,R+26,y+8,`<b>Punto naranja</b>: pisa ahí. El número es el dedo (aquí, el ${ch.d[dot]}).`)}
+ a+=mk(R,top+2.6*fs,R+26,top+2.6*fs,'<b>Líneas verticales</b>: las cuerdas.');
+ a+=mk(R-6,top+4*fs,R+26,top+4*fs,'<b>Líneas horizontales</b>: los trastes. Sus números, a la izquierda, se cuentan desde la cejuela.');
+ a+=mk(R+7,H-6,R+26,H-6,ins.name==='guitarra'?'<b>Letras de abajo</b>: el nombre de cada cuerda al aire, de la 6ª (Mi grave) a la 1ª (Mi agudo).':'<b>Letras de abajo</b>: el nombre de cada cuerda al aire: Sol, Do, Mi, La (de la 4ª a la 1ª).');
+ return `<svg class="dg" viewBox="-40 0 ${R+80} ${H+4}" role="img" aria-label="Diagrama de ${n} explicado">${inner}${a}</svg><ol class="leg">${leg.map(t=>`<li><span>${t}</span></li>`).join('')}</ol>`}
+function drawGuide(){const g=S.inst==='guitarra',ex=g?'Am':'G',bar=g?'F':'Bb',mini=a=>`<div class="gmini">${a.map(n=>`<button data-n="${n}">${diag(n)}${n}</button>`).join('')}</div>`;
+ $('gFig').innerHTML=annot(ex);
+ $('gTxt').innerHTML=`<h3>Cómo se lee un diagrama</h3><p>Es el mástil visto de frente, con el ${g?'instrumento':'ukelele'} de pie delante de ti y la cabeza hacia arriba.</p>
+ <p>${g?'A la izquierda está la 6ª cuerda (Mi grave, la más gruesa, la que queda más cerca de tu cara al tocar); a la derecha, la 1ª (Mi agudo, la más fina).':'A la izquierda está la 4ª cuerda (Sol), la que queda más cerca de tu cara al tocar; a la derecha, la 1ª (La). Curiosidad: en el ukelele la cuerda de Sol no es la más grave; suena más aguda que la de Do, a su lado.'}</p>
+ <p>Los números de la izquierda son los trastes, contados desde la cejuela. Pisa siempre justo detrás del traste, no encima.</p>
+ <button class="pri" id="gPlay">▶ Escuchar ${ex}</button>`;
+ $('gPlay').onclick=()=>strum(ex);
+ $('gCards').innerHTML=`
+ <div class="gc"><h3>Los dedos</h3><p>El número dentro de cada punto dice qué dedo de la mano izquierda usar:</p>
+  <div class="fg"><span><i>1</i>índice</span><span><i>2</i>medio</span><span><i>3</i>anular</span><span><i>4</i>meñique</span></div>
+  <p>El pulgar no se numera: va detrás del mástil, como apoyo, más o menos a la altura del dedo medio. Arquea los dedos para tocar las cuerdas con la yema y no apagar las de al lado.</p></div>
+ <div class="gc"><h3>Qué cuerdas rasguear</h3>${g?`<p>Las cuerdas con <b>○</b> suenan al aire; las que llevan <b>×</b> no se tocan. Empieza el rasgueo en la primera cuerda que no tenga ×:</p>
+  <p><b>Do</b> y <b>La menor</b>: desde la 5ª. <b>Re</b>: desde la 4ª. <b>Mi</b>, <b>Mi menor</b> y <b>Sol</b>: las seis.</p>${mini(['C','D','E'])}`
+  :`<p>En el ukelele se rasguean <b>siempre las cuatro cuerdas</b>. Un <b>○</b> significa que esa cuerda suena al aire, sin pisarla.</p><p>Fíjate en Do: solo pisa un dedo y las otras tres cuerdas suenan al aire.</p>${mini(['C','Am','F'])}`}</div>
+ <div class="gc"><h3>La cejilla</h3><p>Cuando ves una <b>barra naranja</b> que cruza varias cuerdas, el dedo índice se tumba y las pisa todas a la vez en ese traste. Es la técnica que más cuesta; por eso llega al final de las lecciones.</p>${mini([bar])}</div>
+ <div class="gc"><h3>El rasgueo</h3><p><b>↓</b> hacia el suelo, con la uña del índice o la yema del pulgar. <b>↑</b> hacia arriba, más suave, rozando sobre todo las cuerdas agudas.</p>
+  <p>En Practicar, los números <b>1 2 3 4</b> son los tiempos del compás y la <b>y</b> es el medio tiempo. Un <b>·</b> significa que la mano pasa sin tocar: no detengas el vaivén, el movimiento sale de la muñeca, suelta.</p></div>
+ <div class="gc" style="grid-column:1/-1"><h3>Cómo usar JO!</h3><ol class="steps">
+  <li><span><a href="#afinador">Afina</a> el instrumento cada vez que vayas a tocar.</span></li>
+  <li><span>Abre la <a href="#lecciones">lección 1</a> y toca cada acorde para oírlo.</span></li>
+  <li><span>En <a href="#practicar">Practicar</a>, pulsa <b>▶ Escuchar</b>, coloca los dedos y comprueba con <b>Comprobar mi acorde</b> que suenan todas las cuerdas.</span></li>
+  <li><span>Pulsa <b>Empezar</b> a 60 pulsos con el rasgueo «Un rasgueo por compás». Cuando cambies sin parar, sube la velocidad o elige un rasgueo más rico.</span></li>
+  <li><span>Haz el ejercicio <b>Cambios en un minuto</b> con cada pareja de acordes y apunta tu récord.</span></li>
+  <li><span>Repasa con el <a href="#juego">Juego</a> y marca la lección como hecha. Siguiente lección.</span></li></ol>
+  <p>Diez minutos al día rinden más que una hora a la semana. Los primeros días te dolerán las yemas: es normal y pasa en un par de semanas.</p></div>`}
+$('gCards').onclick=e=>{const b=e.target.closest('button[data-n]');if(b)strum(b.dataset.n)};
+
 /* ---------- routing & instrument ---------- */
-const VIEWS=['practicar','lecciones','acordes','afinador','juego'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='practicar';VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
+const VIEWS=['empieza','practicar','lecciones','acordes','afinador','juego'];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v=S.seen?'practicar':'empieza';if(v==='empieza'&&!S.seen){S.seen=1;save()}VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v!=='practicar')stop();if(v!=='afinador')stopRef();if(v==='juego'&&!qa)newQ()}
 function setInst(i){stop();stopRef();S.inst=i;save();loadS(i);voices.length=0;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.i===i));
- fillSrc();showIdle();drawPat();fillMin();drawLessons();drawChords();drawStrs();qa=null;qs=0;if(location.hash==='#juego')newQ()}
+ fillSrc();showIdle();drawPat();fillMin();drawLessons();drawChords();drawStrs();drawGuide();qa=null;qs=0;if(location.hash==='#juego')newQ()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setInst(b.dataset.i));
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.code!=='Space'||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;const v=location.hash.slice(1)||'practicar';if(v!=='practicar')return;e.preventDefault();if(mm)$('tap').click();else run?stop():start()});
