@@ -222,7 +222,7 @@ const ES={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
 const NN=['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
 const c=(f,d,b)=>({f,d,b});
 const INST={
- guitarra:{name:'guitarra',strings:['E','A','D','G','B','E'],midi:[40,45,50,55,59,64],decay:.996,dur:2.4,dt:.016,
+ guitarra:{name:'guitarra',strings:['E','A','D','G','B','E'],midi:[40,45,50,55,59,64],decay:.9985,dur:4,dt:.016,
   chords:{C:c([-1,3,2,0,1,0],[0,3,2,0,1,0]),D:c([-1,-1,0,2,3,2],[0,0,0,1,3,2]),E:c([0,2,2,1,0,0],[0,2,3,1,0,0]),G:c([3,2,0,0,0,3],[2,1,0,0,0,3]),A:c([-1,0,2,2,2,0],[0,0,1,2,3,0]),F:c([1,3,3,2,1,1],[1,3,4,2,1,1],{fret:1,from:0,to:5}),
    Am:c([-1,0,2,2,1,0],[0,0,2,3,1,0]),Dm:c([-1,-1,0,2,3,1],[0,0,0,2,3,1]),Em:c([0,2,2,0,0,0],[0,2,3,0,0,0]),Bm:c([-1,2,4,4,3,2],[0,1,3,4,2,1],{fret:2,from:1,to:5}),
    A7:c([-1,0,2,0,2,0],[0,0,2,0,3,0]),B7:c([-1,2,1,2,0,2],[0,2,1,3,0,4]),C7:c([-1,3,2,3,1,0],[0,3,2,4,1,0]),D7:c([-1,-1,0,2,1,2],[0,0,0,2,1,3]),E7:c([0,2,0,1,0,0],[0,2,0,1,0,0]),G7:c([3,2,0,0,0,1],[3,2,0,0,0,1]),
@@ -238,7 +238,7 @@ const INST={
    ['La cejilla: Fa',['F','C'],'Gira el índice ligeramente sobre su canto y pégalo al traste. El pulgar, detrás del mástil a la altura del dedo medio; la fuerza viene del brazo, no de apretar más. Tardar semanas es normal.'],
    ['Si menor',['Bm','G','D','Em'],'La misma cejilla, ahora en el traste 2 y sin la sexta cuerda. Practica primero la forma sin rasguear, quitando y poniendo los dedos.']],
   presets:[['Pop en Sol (I–V–vi–IV)',['G','D','Em','C']],['Años cincuenta en Do',['C','Am','Fmaj7','G']],['Folk en Re',['D','G','A','D']],['Menor en La',['Am','Fmaj7','C','G']],['Blues en La (12 compases)',['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7']]]},
- ukelele:{name:'ukelele',strings:['G','C','E','A'],midi:[67,60,64,69],decay:.992,dur:1.5,dt:.022,
+ ukelele:{name:'ukelele',strings:['G','C','E','A'],midi:[67,60,64,69],decay:.997,dur:2.6,dt:.022,
   chords:{C:c([0,0,0,3],[0,0,0,3]),D:c([2,2,2,0],[1,2,3,0]),F:c([2,0,1,0],[2,0,1,0]),G:c([0,2,3,2],[0,1,3,2]),A:c([2,1,0,0],[2,1,0,0]),Bb:c([3,2,1,1],[3,2,1,1],{fret:1,from:2,to:3}),
    Am:c([2,0,0,0],[2,0,0,0]),Dm:c([2,2,1,0],[2,3,1,0]),Em:c([0,4,3,2],[0,3,2,1]),
    A7:c([0,1,0,0],[0,1,0,0]),C7:c([0,0,0,1],[0,0,0,1]),D7:c([2,2,2,3],[1,1,1,2],{fret:2,from:0,to:2}),E7:c([1,2,0,2],[1,2,0,3]),G7:c([0,2,1,2],[0,2,1,3]),Cmaj7:c([0,0,0,2],[0,0,0,2])},
@@ -279,7 +279,8 @@ function diag(name){
 
 /* ---------- audio ---------- */
 let AC=null,master=null;const bufs={},voices=[];
-function ctx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.55;master.connect(comp);comp.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function unlock(){try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');a.play().catch(()=>{})}catch(e){}}
+function ctx(){if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}unlock();AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.8;master.connect(comp);comp.connect(AC.destination)}if(AC.state!=='running')AC.resume();return AC}
 const hz=m=>440*2**((m-69)/12);
 function ks(m){const ins=I(),k=ins.name+m;if(bufs[k])return bufs[k];const sr=AC.sampleRate,len=Math.floor(sr*ins.dur),N=Math.max(2,Math.round(sr/hz(m)-.5)),buf=AC.createBuffer(1,len,sr),y=buf.getChannelData(0);
  let p=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;p=p*.5+r*.5;y[i]=p}
@@ -288,9 +289,9 @@ function ks(m){const ins=I(),k=ins.name+m;if(bufs[k])return bufs[k];const sr=AC.
  return bufs[k]=buf}
 function pluck(m,t,gain,si){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=ks(m);g.gain.value=gain;s.connect(g);g.connect(master);
  const v=voices[si];if(v){v.g.gain.setTargetAtTime(0,t,.015);try{v.s.stop(t+.2)}catch(e){}}voices[si]={s,g};s.start(t)}
-function strum(name,up=false,t,vel=1){ctx();t=t??AC.currentTime+.02;const ins=I(),ch=ins.chords[name];if(!ch)return;let idx=ins.midi.map((_,i)=>i).filter(i=>ch.f[i]>=0);
+function strum(name,up=false,t,vel=1){ctx();const man=t==null;t=t??AC.currentTime+.05;const ins=I(),ch=ins.chords[name];if(!ch)return;let idx=ins.midi.map((_,i)=>i).filter(i=>ch.f[i]>=0);
  if(up){idx=idx.reverse();if(ins.midi.length===6)idx=idx.slice(0,4)}
- idx.forEach((i,k)=>pluck(ins.midi[i]+ch.f[i],t+k*ins.dt,vel*(up?.55:.8)/Math.sqrt(idx.length)*1.6,i))}
+ idx.forEach((i,k)=>pluck(ins.midi[i]+ch.f[i],t+k*ins.dt*(man?2.8:1),vel*(up?.55:.8)/Math.sqrt(idx.length)*1.6,i))}
 function arpeggio(name){ctx();const ins=I(),ch=ins.chords[name],t=AC.currentTime+.02;let k=0;ins.midi.forEach((m,i)=>{if(ch.f[i]>=0)pluck(m+ch.f[i],t+(k++)*.28,.6,i)})}
 function click(t,acc){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(acc?.5:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
 
