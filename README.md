@@ -2,7 +2,7 @@
 
 **Aprende a tocar la guitarra y el ukelele · Ikasi gitarra eta ukelelea jotzen · Learn to play guitar and ukulele**
 
-👉 **https://eduardoflint-blip.github.io/cuerdas/**
+👉 **https://joaplikazioa.github.io/**
 
 Castellano · Euskara · English
 
