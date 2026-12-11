@@ -30,7 +30,7 @@ El progreso se guarda en el propio dispositivo.
 
 JO! es gratis. Si te está ayudando y quieres que siga creciendo:
 
-☕ **[Invita a un café a JO! / Gonbidatu JO! kafe batera](https://buymeacoffee.com/eduardojo)**
+☕ **[Invita a un café a JO! / Gonbidatu JO! kafe batera](https://buymeacoffee.com/joaplikazio)**
 
 ## Créditos
 
