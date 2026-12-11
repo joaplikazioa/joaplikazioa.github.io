@@ -5,17 +5,19 @@
 
 👉 **Abrir la app: https://eduardoflint-blip.github.io/cuerdas/**
 
-JO! es una aplicación web gratuita y sin anuncios para dar los primeros pasos con la guitarra y el ukelele. Funciona en el navegador del ordenador o del móvil y se puede instalar como una app más.
+JO! es una aplicación web gratuita y sin anuncios para dar los primeros pasos con la guitarra y el ukelele. Funciona en el navegador del ordenador o del móvil, se puede instalar como una app más y está en castellano y en euskera.
 
 ## Qué incluye
 
-- **Practicar**: el acorde actual en grande y el siguiente al lado, con metrónomo, patrones de rasgueo, velocidad ajustable y botón para escuchar cómo debe sonar cada acorde.
-- **Cambios en un minuto**: el ejercicio clásico para ganar velocidad al cambiar de acorde, con récord guardado.
+- **Empieza**: cómo leer un diagrama de acordes, qué cuerdas rasguear y cómo usar la app.
+- **Practicar**: el acorde actual en grande y el siguiente al lado, con metrónomo, patrones de rasgueo, velocidad ajustable y botones para escuchar el acorde completo o nota a nota.
+- **Escúchame**: la app escucha cada cambio de acorde mientras tocas y te dice si ha sonado limpio o qué cuerda falla (aproximado).
+- **Canciones**: letras con los acordes encima, a modo de karaoke, y un editor para añadir tus propias canciones.
 - **Lecciones**: una ruta progresiva para cada instrumento (9 para guitarra, 8 para ukelele).
 - **Acordes**: biblioteca con diagramas, digitación y sonido.
 - **Afinador**: notas de referencia y afinador por micrófono.
-- **Comprobar mi acorde**: la app escucha tu rasgueo e indica qué cuerdas suenan (aproximado).
 - **Juego**: reconoce acordes por su forma o de oído.
+- **Progreso**: minutos de práctica, días seguidos, récords y medallas dedicadas a grandes músicos de cuerda.
 
 ## Cómo instalarla
 
@@ -23,6 +25,12 @@ JO! es una aplicación web gratuita y sin anuncios para dar los primeros pasos c
 - **Android / Chrome**: botón *Instalar* de la propia app, o menú ⋮ → *Instalar aplicación*.
 
 El progreso se guarda en el propio dispositivo.
+
+## Apoya el proyecto
+
+JO! es gratis. Si te está ayudando y quieres que siga creciendo:
+
+☕ **[Invita a un café a JO! / Gonbidatu JO! kafe batera](https://buymeacoffee.com/eduardojo)**
 
 ## Créditos
 
