@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2b1a13">
+<meta name="theme-color" content="#141b2d">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cuerdas">
+<meta name="apple-mobile-web-app-title" content="JO!">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Cuerdas: guitarra y ukelele</title>
-<meta name="claude:search" content="Aplicación para aprender guitarra y ukelele con lecciones progresivas, diagramas de acordes que suenan, un entrenador de cambios de acorde con metrónomo y patrones de rasgueo, afinador con tonos de referencia y un juego para reconocer acordes. Estilo de mástil de palisandro con puntos de dedo en rojo bermellón. Parecida a apps de práctica musical como Yousician o un método de acordes para principiantes.">
+<title>JO! Guitarra y ukelele</title>
+<meta name="claude:search" content="JO! es una aplicación para aprender guitarra y ukelele con lecciones progresivas, diagramas de acordes que suenan, un entrenador de cambios de acorde con metrónomo y patrones de rasgueo, afinador con tonos de referencia y un juego para reconocer acordes. Fondo azul noche con acentos naranja y turquesa. Parecida a apps de práctica musical como Yousician o un método de acordes para principiantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1714,#f4eee9);--mut:light-dark(#6b5f58,#b3a69d);--line:light-dark(#e7dfd8,#3a302b);--card:light-dark(#f8f4f0,#1f1916);--wood:#2b1a13;--acc:#e4572e;--acc2:light-dark(#2f6fde,#6d9cf0);--board:light-dark(#f1e6da,#2b211c);--fret:light-dark(#b9a796,#6d5c50);--str:light-dark(#5c4d43,#cbbdb1);--ink2:light-dark(#1d1714,#efe6de)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1524);--ink:light-dark(#141b2d,#eef1f6);--mut:light-dark(#5b6478,#a7b0c4);--line:light-dark(#e2e5ec,#2c3650);--card:light-dark(#f4f5f8,#1b2338);--wood:#141b2d;--acc:#e07b39;--acc2:light-dark(#1f8a8a,#5ba7a7);--board:light-dark(#f1e6da,#2b211c);--fret:light-dark(#b9a796,#6d5c50);--str:light-dark(#5c4d43,#cbbdb1);--ink2:light-dark(#1d1714,#efe6de)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -32,24 +32,24 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--wood);color:#f6efe9}
+header{position:sticky;top:0;z-index:5;background:var(--wood);color:#f3f5f9}
 header{padding-top:env(safe-area-inset-top)}header .wrap{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
-.brand{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px}
+.brand{font-weight:800;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1}
-nav a{flex:none;color:#e9dcd2;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;font-weight:500}
-nav a.on{background:#4a2f23;color:#fff}
-.seg{display:flex;background:#3d271d;border-radius:12px;padding:3px}
-.seg button{border:0;background:none;color:#e9dcd2;min-height:38px}
+nav a{flex:none;color:#d9dfea;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;font-weight:500}
+nav a.on{background:#26324f;color:#fff}
+.seg{display:flex;background:#202b45;border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:#d9dfea;min-height:38px}
 .seg button.on{background:var(--acc);color:#fff;font-weight:700}
-#inst{background:#f6efe9;color:#2b1a13;border:0;font-weight:700;min-height:40px}
-.hint{background:#4a2f23;color:#f6efe9;padding:10px 18px;font-size:15px}
-.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chk span{border-radius:10px;padding:4px 9px;font-weight:700;font-size:14px;background:#3a2419;color:#c4b2a4}
-.chk .y{background:#2f9e5b;color:#fff}.chk .n{background:var(--acc);color:#fff}
+#inst{background:#f3f5f9;color:#2b1a13;border:0;font-weight:700;min-height:40px}
+.hint{background:#26324f;color:#f3f5f9;padding:10px 18px;font-size:15px}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chk span{border-radius:10px;padding:4px 9px;font-weight:700;font-size:14px;background:#202b45;color:#a7b0c4}
+.chk .y{background:#1f8a8a;color:#fff}.chk .n{background:var(--acc);color:#fff}
 .cmsg{margin-top:6px;font-size:16px;min-height:24px}
 @media(max-width:640px){nav{order:3;flex:1 1 100%}header{position:static}}
 </style>
 <header><div class="wrap">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="10" cy="17" r="7.5" fill="#e4572e"/><circle cx="10" cy="17" r="2.6" fill="#2b1a13"/><rect x="13" y="3" width="4" height="12" rx="1.5" transform="rotate(35 15 9)" fill="#f6efe9"/></svg>Cuerdas</div>
+  <div class="brand"><img src="icon-192.png" alt="" width="34" height="34" style="border-radius:9px">JO!</div>
   <nav id="nav">
     <a href="#practicar">Practicar</a><a href="#lecciones">Lecciones</a><a href="#acordes">Acordes</a><a href="#afinador">Afinador</a><a href="#juego">Juego</a>
   </nav>
@@ -57,22 +57,22 @@ nav a.on{background:#4a2f23;color:#fff}
 </div><div class="hint" id="hint" hidden>En iPhone o iPad: toca el botón Compartir de Safari y elige «Añadir a pantalla de inicio».</div></header>
 
 <style>
-.band{background:var(--wood);color:#f6efe9;--board:#3b251b;--fret:#a8927f;--str:#e3d6ca;--ink2:#efe4da;--mut:#c4b2a4;padding:22px 0 26px}
+.band{background:var(--wood);color:#f3f5f9;--board:#4a2c22;--fret:#a8927f;--str:#e3d6ca;--ink2:#efe4da;--mut:#a7b0c4;padding:22px 0 26px}
 .stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center}
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center}
 .now .dg{width:100%;max-height:46vh}
 .cname{font-size:clamp(64px,12vw,128px);font-weight:800;line-height:.95}
-.ces{color:#c4b2a4;font-size:20px}
-.status{font-size:17px;color:#f2c4b4;min-height:26px;margin-top:6px}
-.next{background:#3a2419;border-radius:16px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.ces{color:#a7b0c4;font-size:20px}
+.status{font-size:17px;color:#f3c29b;min-height:26px;margin-top:6px}
+.next{background:#202b45;border-radius:16px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
 .next .dg{width:96px}.next b{font-size:34px;display:block;line-height:1}
-.lbl{font-size:13px;color:#c4b2a4}
+.lbl{font-size:13px;color:#a7b0c4}
 .pat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:16px}
-.pat div{background:#3a2419;border-radius:10px;text-align:center;padding:8px 0 4px;font-size:24px;font-weight:700;color:#f6efe9;transition:background .08s}
-.pat div small{display:block;font-size:12px;color:#c4b2a4;font-weight:400}
+.pat div{background:#202b45;border-radius:10px;text-align:center;padding:8px 0 4px;font-size:24px;font-weight:700;color:#f3f5f9;transition:background .08s}
+.pat div small{display:block;font-size:12px;color:#a7b0c4;font-weight:400}
 .pat div.hit{background:var(--acc)}
-.pat div.mute{color:#6c5143}
-.bar{height:6px;background:#3a2419;border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#f6efe9;border-radius:6px}
+.pat div.mute{color:#3f4b68}
+.bar{height:6px;background:#202b45;border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#f3f5f9;border-radius:6px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:20px 0}
 .ctl label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .ctl select{width:100%}
@@ -178,12 +178,12 @@ section.v{display:none}section.v.on{display:block}
 .sb{min-height:120px;border-radius:18px;background:var(--card);display:grid;place-items:center;gap:0;padding:12px;font-size:15px;color:var(--mut)}
 .sb b{font-size:40px;color:var(--ink);line-height:1}
 .sb.on{background:var(--acc);color:#fff;border-color:var(--acc)}.sb.on b{color:#fff}
-.meter{background:var(--wood);color:#f6efe9;border-radius:20px;padding:22px;margin:12px 0 40px}
+.meter{background:var(--wood);color:#f3f5f9;border-radius:20px;padding:22px;margin:12px 0 40px}
 .dial{position:relative;height:120px;max-width:560px;margin:0 auto}
-.dial .sc{position:absolute;left:0;right:0;bottom:20px;height:2px;background:#6c5143}
+.dial .sc{position:absolute;left:0;right:0;bottom:20px;height:2px;background:#3f4b68}
 .dial .mid{position:absolute;left:50%;bottom:10px;width:4px;height:60px;margin-left:-2px;background:#7fd18b;border-radius:2px}
 .dial .nd{position:absolute;left:50%;bottom:10px;width:6px;height:96px;margin-left:-3px;background:var(--acc);border-radius:3px;transform-origin:50% 100%;transition:transform .12s}
-.read{text-align:center}.read b{font-size:56px;display:block;line-height:1}.read span{color:#c4b2a4}
+.read{text-align:center}.read b{font-size:56px;display:block;line-height:1}.read span{color:#a7b0c4}
 </style>
 <section class="v" id="v-afinador"><div class="wrap">
   <div class="head"><h2>Afinador</h2><p>Toca una cuerda en pantalla para oír su nota de referencia (suena en bucle hasta que vuelvas a tocarla) y gira la clavija hasta que tu cuerda y la referencia dejen de «batir». Afina siempre subiendo hacia la nota: si te pasas, baja un poco y vuelve a subir.</p></div>
@@ -201,7 +201,7 @@ section.v{display:none}section.v.on{display:block}
 .quiz .dg{width:100%;max-width:260px;display:block;margin:0 auto}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .opts button{min-height:64px;font-size:24px;font-weight:700}
-.opts button.ok{background:#2f9e5b;border-color:#2f9e5b;color:#fff}.opts button.ko{background:var(--acc);border-color:var(--acc);color:#fff}
+.opts button.ok{background:#1f8a8a;border-color:#1f8a8a;color:#fff}.opts button.ko{background:var(--acc);border-color:var(--acc);color:#fff}
 .score{display:flex;gap:22px;margin-bottom:14px}.score b{font-size:32px;display:block;line-height:1}
 .ear{display:grid;place-items:center;min-height:220px}
 @media(max-width:720px){.quiz{grid-template-columns:minmax(0,1fr)}}
