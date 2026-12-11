@@ -40,7 +40,7 @@ Your progress is stored on your own device. · El progreso se guarda en tu dispo
 
 ## Apoya el proyecto · Support the project
 
-☕ **[Invita a un café a JO! · Gonbidatu JO! kafe batera · Buy JO! a coffee](https://buymeacoffee.com/joaplikazio)**
+☕ **[Invita a un café a JO! · Gonbidatu JO! kafe batera · Buy JO! a coffee](https://buymeacoffee.com/joaplikazioa)**
 
 ## Créditos · Credits
 
