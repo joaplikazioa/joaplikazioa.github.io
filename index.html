@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:5;background:var(--wood);color:#f3f5f9}
 header{padding-top:env(safe-area-inset-top)}header .wrap{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px}
 .brand{font-weight:800;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1}
-nav a{flex:none;color:#d9dfea;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;font-weight:500}
+nav a{flex:none;color:#d9dfea;text-decoration:none;padding:10px 9px;font-size:15px;border-radius:10px;white-space:nowrap;font-weight:500}
 nav a.on{background:#26324f;color:#fff}
 .seg{display:flex;background:#202b45;border-radius:12px;padding:3px}
 .seg button{border:0;background:none;color:#d9dfea;min-height:38px}
@@ -53,7 +53,7 @@ nav a.on{background:#26324f;color:#fff}
 <header><div class="wrap">
   <div class="brand"><img src="icon-192.png" alt="" width="34" height="34" style="border-radius:9px">JO!</div>
   <nav id="nav">
-    <a href="#empieza">Empieza</a><a href="#practicar">Practicar</a><a href="#lecciones">Lecciones</a><a href="#acordes">Acordes</a><a href="#afinador">Afinador</a><a href="#juego">Juego</a>
+    <a href="#empieza">Empieza</a><a href="#practicar">Practicar</a><a href="#lecciones">Lecciones</a><a href="#canciones">Canciones</a><a href="#acordes">Acordes</a><a href="#afinador">Afinador</a><a href="#juego">Juego</a><a href="#progreso">Progreso</a>
   </nav>
   <button id="lang" aria-label="Hizkuntza / Idioma">EU</button><button id="inst" hidden>Instalar</button><div class="seg" role="group" aria-label="Instrumento"><button id="i-guitarra" data-i="guitarra">Guitarra</button><button id="i-ukelele" data-i="ukelele">Ukelele</button></div>
 </div><div class="hint" id="hint" hidden>En iPhone o iPad: toca el botón Compartir de Safari y elige «Añadir a pantalla de inicio».</div></header>
@@ -136,7 +136,7 @@ section.v{display:none}section.v.on{display:block}
     <div class="tg">
       <button class="pri go" id="go">Empezar</button>
       <label><input type="checkbox" id="met" checked> Metrónomo</label>
-      <label><input type="checkbox" id="acc"> La app toca contigo</label><button id="pCk">Comprobar mi acorde</button>
+      <label><input type="checkbox" id="acc"> La app toca contigo</label><label><input type="checkbox" id="lsn"> Escúchame</label><button id="pCk">Comprobar mi acorde</button>
     </div>
     <div id="custom" hidden style="margin-top:16px">
       <div class="lbl" style="color:var(--mut)">Tu secuencia (toca un acorde para quitarlo)</div>
@@ -188,6 +188,51 @@ section.v{display:none}section.v.on{display:block}
 .cc.on{border-color:var(--acc)}.cc .dg{width:100%;max-width:110px}.cc small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.det{grid-template-columns:minmax(0,130px) minmax(0,1fr)}.det .cname{font-size:52px}}
 </style>
+<style>
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kp div{background:var(--card);border-radius:16px;padding:14px}.kp b{display:block;font-size:40px;line-height:1.05;font-weight:800}.kp span{color:var(--mut);font-size:14px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:150px;background:var(--card);border-radius:16px;padding:14px 14px 30px;position:relative;margin-bottom:22px}
+.days div{position:relative;height:100%;display:flex;align-items:flex-end}.days i{display:block;width:100%;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:3px}
+.days small{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut)}
+.meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.md{background:var(--card);border-radius:18px;padding:14px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}
+.md svg{width:84px;height:auto}.md.off svg{filter:grayscale(1);opacity:.35}.md b{font-size:17px}.md .y{color:var(--mut);font-size:13px}.md p{margin:6px 0 0;font-size:14px;color:var(--mut)}.md .rq{font-size:13px;font-weight:700;color:var(--acc)}
+.md.on .rq{color:#1f8a8a}
+</style>
+<style>
+.lyr{height:min(46vh,380px);overflow:auto;background:#202b45;border-radius:16px;padding:14px 16px;scroll-behavior:smooth}
+.ln{display:flex;flex-wrap:wrap;gap:2px 4px;margin:0 0 12px;opacity:.55;transition:opacity .2s}.ln.cur{opacity:1}
+.kb{display:inline-flex;flex-direction:column;padding:2px 6px 4px;border-radius:8px;background:linear-gradient(90deg,rgba(224,123,57,.35) var(--p,0%),transparent var(--p,0%))}
+.kb i{font-style:normal;font-weight:800;color:#f3c29b;font-size:15px;min-height:20px}.kb span{font-size:clamp(18px,2.6vw,24px);color:#f3f5f9;white-space:pre-wrap}
+.kb.on{outline:2px solid var(--acc)}
+.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0}
+.sc{background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px;text-align:start;min-height:0}.sc.on{border-color:var(--acc)}.sc b{display:block;font-size:18px}.sc small{color:var(--mut)}
+.sc .done{color:#1f8a8a;font-weight:700}
+.ed{background:var(--card);border-radius:16px;padding:16px;margin:10px 0 40px}.ed textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,Menlo,monospace;border-radius:12px;border:1px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.ed input,.ed select{min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 10px;background:var(--bg)}
+.ed summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--wood);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);z-index:20;display:flex;gap:10px;align-items:center;max-width:92vw}
+.toast svg{width:44px;height:auto}.toast[hidden]{display:none}
+</style>
+<section class="v" id="v-canciones">
+  <div class="band"><div class="wrap">
+    <div class="stage" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+      <div class="now" style="grid-template-columns:minmax(0,130px) minmax(0,1fr)"><div id="sDg"></div><div><div class="lbl" id="sTitle"></div><div class="cname" id="sName" style="font-size:clamp(52px,9vw,96px)">C</div><div class="status" id="sStat"></div><div class="chk" id="sChk"></div><div class="cmsg" id="sMsg"></div>
+        <div class="next" style="margin-top:12px;padding:10px"><div id="sNextDg"></div><div><span class="lbl" id="sNextL"></span><b id="sNextName">G</b></div></div></div></div>
+      <div class="lyr" id="lyr"></div>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="tg" style="margin-top:18px"><button class="pri go" id="sgo">▶</button>
+      <label id="sBpmL" style="display:flex;align-items:center;gap:8px"><span id="sBpmT"></span><input type="range" id="sBpm" min="40" max="160" value="90" style="accent-color:var(--acc);width:150px"><output id="sBpmV" style="font-weight:700;width:3ch">90</output></label>
+      <label><input type="checkbox" id="smet" checked> <span id="smetT"></span></label><label><input type="checkbox" id="sacc" checked> <span id="saccT"></span></label><label><input type="checkbox" id="slsn"> <span id="slsnT"></span></label></div>
+    <div class="head"><h2 id="sH"></h2><p id="sP"></p></div>
+    <div class="slist" id="slist"></div>
+    <details class="ed" id="sed"></details>
+  </div>
+</section>
+<section class="v" id="v-progreso"><div class="wrap" id="prog-w" style="padding-top:26px;padding-bottom:40px"></div></section>
+<div class="toast" id="toast" hidden></div>
 <section class="v" id="v-acordes"><div class="wrap">
   <div class="head"><h2>Acordes</h2><p>Toca un acorde para oírlo. El número dentro de cada punto es el dedo: 1 índice, 2 medio, 3 anular, 4 meñique. Una × indica cuerda que no se toca; un círculo, cuerda al aire.</p></div>
   <div class="det" id="det"></div>
@@ -282,11 +327,12 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('cuerdas.v1')||'{}'))}catch(
 const save=()=>{try{localStorage.setItem('cuerdas.v1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);const LG=(es,eu)=>S.lang==='eu'?eu:es;
 const I=()=>INST[S.inst];
-const esName=n=>{const r=n[0],fl=n[1]==='b';return ES[r]+(fl?'♭':'')+n.slice(fl?2:1)};
-const kind=n=>/maj7$/.test(n)?'maj7':/7$/.test(n)?'Séptima':/m$/.test(n)?'Menor':'Mayor';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const esName=n=>{if(!n||!ES[n[0]])return n||'';const r=n[0],fl=n[1]==='b';return ES[r]+(fl?'♭':'')+n.slice(fl?2:1)};
+const kind=n=>!n?'':/maj7$/.test(n)?'maj7':/7$/.test(n)?'Séptima':/m$/.test(n)?'Menor':'Mayor';
 
 function diag(name){
- const ins=I(),ch=ins.chords[name],N=ins.midi.length,sp=24,fs=28,top=34,L=20,F=5,W=L*2+(N-1)*sp,H=top+F*fs+26,R=L+(N-1)*sp;
+ const ins=I(),ch=ins.chords[name];if(!ch)return `<svg class="dg" viewBox="0 0 120 200" role="img" aria-label="${name}"><text x="60" y="100" text-anchor="middle" class="lb">${esc(name||'·')}</text></svg>`;const N=ins.midi.length,sp=24,fs=28,top=34,L=20,F=5,W=L*2+(N-1)*sp,H=top+F*fs+26,R=L+(N-1)*sp;
  let s=`<svg viewBox="0 0 ${W} ${H}" class="dg" role="img" aria-label="Diagrama de ${name}"><rect class="bd" x="${L}" y="${top}" width="${R-L}" height="${F*fs}"/>`;
  for(let f=1;f<=F;f++)s+=`<line class="fr" x1="${L}" x2="${R}" y1="${top+f*fs}" y2="${top+f*fs}"/>`;
  s+=`<rect class="nt" x="${L-2}" y="${top-5}" width="${R-L+4}" height="6" rx="1"/>`;
@@ -340,18 +386,37 @@ function setNow(n,nx){if(shown.now!==n){$('nowDg').innerHTML=diag(n);$('nowName'
  if(shown.next!==nx){$('nextDg').innerHTML=diag(nx);$('nextName').textContent=nx;shown.next=nx}}
 function showIdle(){const q=curSeq();if(!q.length)return;shown={};setNow(q[0],q[1%q.length]);$('cnt').textContent='0 cambios';$('prog').style.width='0'}
 let run=null;
-function start(){const q=curSeq();if(!q.length)return;ctx();run={q,step:-8,t:AC.currentTime+.15,ev:[],spc:+$('len').value*2,pat:PATS[+$('pt').value][1]};run.iv=setInterval(tick,25);tick();requestAnimationFrame(frame);$('go').textContent='Parar';}
-function stop(){if(!run)return;clearInterval(run.iv);run=null;$('go').textContent='Empezar';$('status').textContent='Pulsa Empezar o la barra espaciadora';drawPat()}
-function tick(){if(!run)return;while(run.t<AC.currentTime+.12){const st=run.step,t=run.t,sl=((st%8)+8)%8,spc=run.spc;
-  if(sl%2===0&&(st<0||$('met').checked))click(t,st<0?st===-8:st%spc===0);
-  if(st>=0&&$('acc').checked&&run.pat[sl])strum(run.q[Math.floor(st/spc)%run.q.length],run.pat[sl]==='U',t,sl===0?1:.75);
-  run.ev.push({t,st});run.t+=60/S.bpm/2;run.step++}}
-function frame(){if(!run)return;let e;while(run.ev.length&&run.ev[0].t<=AC.currentTime)e=run.ev.shift();
- if(e){const st=e.st,q=run.q,spc=run.spc;
-  if(st<0){setNow(q[0],q[1%q.length]);$('status').textContent='Prepárate… '+(4-Math.floor((st+8)/2));drawPat(-1)}
-  else{const k=Math.floor(st/spc);setNow(q[k%q.length],q[(k+1)%q.length]);$('cnt').textContent=k+(k===1?' cambio':' cambios');$('prog').style.width=((st%spc+1)/spc*100)+'%';
-   const left=Math.ceil((spc-st%spc)/2);$('status').textContent=left<=1&&spc>2?'¡Cambia ya!':'Tiempo '+(Math.floor(st/2)%4+1);drawPat(st%8)}}
- requestAnimationFrame(frame)}
+const cnm=c=>c&&I().chords[c]?c:null;
+function mkRun(bars,o){const st=[];let n=0;bars.forEach(x=>{st.push(n);n+=x.b*2});return Object.assign({bars,starts:st,total:n,step:-8,ev:[],loop:true,ok:0,tot:0,stk:0},o)}
+const barAt=(r,x)=>{let k=r.starts.length-1;while(k>0&&r.starts[k]>x)k--;return k};
+async function begin(r){ctx();stop();if(r.lsn){try{await mic()}catch(e){r.lsn=false;r.onMsg&&r.onMsg(micErr)}}
+ run=r;r.t=AC.currentTime+.15;r.t0=null;r.iv=setInterval(tick,25);tick();requestAnimationFrame(frame);r.onStart&&r.onStart()}
+function stop(){if(!run)return;const r=run;clearInterval(r.iv);run=null;if(r.t0!=null&&AC)addLog(Math.min(AC.currentTime-r.t0,3600));r.onStop&&r.onStop()}
+function tick(){const r=run;if(!r)return;while(r.t<AC.currentTime+.12){const st=r.step,t=r.t;
+  if(st<0){if((st+8)%2===0)click(t,st===-8);r.ev.push({t,st})}
+  else{if(r.t0==null)r.t0=t;
+   if(!r.loop&&st>=r.total){r.ev.push({t,end:1});r.t=Infinity;break}
+   const x=st%r.total,k=barAt(r,x),bar=r.bars[k],off=x-r.starts[k],gk=Math.floor(st/r.total)*r.bars.length+k,c=cnm(bar.c);
+   if(off%2===0&&r.met())click(t,off===0);
+   if(c&&r.acc()&&!r.lsn&&r.pat[off%8])strum(c,r.pat[off%8]==='U',t,off===0?1:.75);
+   if(c&&r.lsn&&off===(bar.b>=3?2:1))listenAt(r,t+.06,c);
+   r.ev.push({t,st,k,off,gk})}
+  r.t+=60/r.bpm()/2;r.step++}}
+function frame(){const r=run;if(!r)return;let e=null;while(r.ev.length&&r.ev[0].t<=AC.currentTime){const x=r.ev.shift();if(x.end){const f=r.onEnd;stop();f&&f();return}e=x}
+ if(e)r.onBeat(e,r);requestAnimationFrame(frame)}
+function listenAt(r,t,c){setTimeout(async()=>{if(run!==r)return;const res=await snapJudge(c);if(run!==r)return;r.tot++;
+ if(res.ok){r.ok++;r.stk++;if(r.stk>(S.cleanBest||0)){S.cleanBest=r.stk;save();checkMedals()}}else r.stk=0;r.onJudge&&r.onJudge(c,res,r)},Math.max(0,(t-AC.currentTime)*1000))}
+function judgeTxt(c,res,r){const N=I().midi.length;const m=res.miss.map(x=>LG(N-x.i+'ª ('+NN[x.mm%12]+')',N-x.i+'. ('+NN[x.mm%12]+')')).join(', ');
+ return (res.ok?LG(`✓ ${c} limpio`,`✓ ${c} garbi`):LG(`✗ ${c}: no suena ${m}`,`✗ ${c}: ez du jotzen ${m}`))+LG(` · Limpios: ${r.ok}/${r.tot} · seguidos: ${r.stk}`,` · Garbiak: ${r.ok}/${r.tot} · jarraian: ${r.stk}`)}
+function start(){const q=curSeq();if(!q.length)return;const b=+$('len').value;
+ begin(mkRun(q.map(c=>({c,b})),{mode:'p',pat:PATS[+$('pt').value][1],bpm:()=>S.bpm,met:()=>$('met').checked,acc:()=>$('acc').checked,lsn:$('lsn').checked,
+  onStart:()=>{$('go').textContent='Parar';$('pChk').innerHTML='';$('pMsg').textContent=''},
+  onStop:()=>{$('go').textContent='Empezar';$('status').textContent='Pulsa Empezar o la barra espaciadora';drawPat()},
+  onBeat:pBeat,onJudge:(c,res,r)=>{$('pChk').innerHTML=chipsHTML(res);$('pMsg').textContent=judgeTxt(c,res,r)},onMsg:m=>{$('pMsg').textContent=m}}))}
+function pBeat(e,r){const q=r.bars;
+ if(e.st<0){setNow(q[0].c,q[1%q.length].c);$('status').textContent='Prepárate… '+(4-Math.floor((e.st+8)/2));drawPat(-1);return}
+ const k=e.k,b=q[k].b*2;setNow(q[k].c,q[(k+1)%q.length].c);$('cnt').textContent=e.gk+(e.gk===1?' cambio':' cambios');$('prog').style.width=((e.off+1)/b*100)+'%';
+ const left=Math.ceil((b-e.off)/2);$('status').textContent=left<=1&&b>2?'¡Cambia ya!':'Tiempo '+(Math.floor(e.off/2)%4+1);drawPat(e.off%8)}
 $('go').onclick=()=>run?stop():start();
 $('nowDg').onclick=()=>shown.now&&strum(shown.now);$('pL').onclick=()=>shown.now&&strum(shown.now);$('pA').onclick=()=>shown.now&&arpeggio(shown.now);$('nextDg').onclick=()=>shown.next&&strum(shown.next);
 
@@ -360,7 +425,7 @@ let mm=null;
 function fillMin(){const ks2=Object.keys(I().chords),o=ks2.map(n=>`<option>${n}</option>`).join('');$('ma').innerHTML=o;$('mb').innerHTML=o;const l=I().lessons[0][1];$('ma').value=l[0];$('mb').value=l[1];drawRec()}
 function drawRec(){const r=Object.entries(S.best).filter(([k])=>k.startsWith(S.inst+':'));$('recs').innerHTML=r.length?r.map(([k,v])=>`<span>${k.split(':')[1]}: <b>${v}</b></span>`).join(''):'<span>Aún sin récords</span>'}
 $('mgo').onclick=()=>{if(mm)return;let n=0,t=60;$('mc').textContent=0;$('tap').disabled=false;$('mt').textContent=t;ctx();click(AC.currentTime+.01,true);
- mm={n:0,iv:setInterval(()=>{t--;$('mt').textContent=t;if(t<=0){clearInterval(mm.iv);$('tap').disabled=true;const k=S.inst+':'+$('ma').value+'–'+$('mb').value,rec=mm.n>(S.best[k]||0);if(rec)S.best[k]=mm.n;save();drawRec();$('mt').textContent=mm.n+(rec?' ¡récord!':' cambios');click(AC.currentTime+.01,true);mm=null}},1000)}};
+ mm={n:0,iv:setInterval(()=>{t--;$('mt').textContent=t;if(t<=0){clearInterval(mm.iv);$('tap').disabled=true;const k=S.inst+':'+$('ma').value+'–'+$('mb').value,rec=mm.n>(S.best[k]||0);if(rec)S.best[k]=mm.n;save();drawRec();$('mt').textContent=mm.n+(rec?' ¡récord!':' cambios');addLog(60);click(AC.currentTime+.01,true);mm=null}},1000)}};
 $('tap').onclick=()=>{if(!mm)return;mm.n++;$('mc').textContent=mm.n;strum(mm.n%2?$('mb').value:$('ma').value)};
 
 /* ---------- lessons ---------- */
@@ -371,7 +436,7 @@ function drawLessons(){const ins=I(),done=S.done[S.inst]||[];$('lt').textContent
   <div class="acts"><button class="pri" data-p="${i}">Practicar</button><button data-d="${i}">${d?'Marcar como pendiente':'Marcar como hecha'}</button></div></div></article>`}).join('')}
 $('path').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n)strum(b.dataset.n);
  if(b.dataset.p!=null){S.src='l'+b.dataset.p;save();fillSrc();showIdle();location.hash='practicar'}
- if(b.dataset.d!=null){const i=+b.dataset.d,d=new Set(S.done[S.inst]||[]);d.has(i)?d.delete(i):d.add(i);S.done[S.inst]=[...d];save();drawLessons()}};
+ if(b.dataset.d!=null){const i=+b.dataset.d,d=new Set(S.done[S.inst]||[]);d.has(i)?d.delete(i):d.add(i);S.done[S.inst]=[...d];save();drawLessons();checkMedals()}};
 
 /* ---------- chord library ---------- */
 let filt='Todos',sel=null;
@@ -410,6 +475,18 @@ function pitch(b,sr){const L=b.length>>1,x=new Float32Array(L);let rms=0;for(let
 
 /* ---------- chord check ---------- */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function judge(acc,nf,name){const ins=I(),ch=ins.chords[name],hzb=AC.sampleRate/MIC.f.fftSize,db=i=>10*Math.log10(acc[i]/nf+1e-20);
+ const peak=f=>{let mx=-200;for(let i=Math.floor(f*.985/hzb);i<=Math.ceil(f*1.015/hzb);i++)mx=Math.max(mx,db(i));return mx};
+ const lo=Math.floor(60/hzb),hi=Math.floor(1500/hzb),all=[];for(let i=lo;i<hi;i++)all.push(db(i));all.sort((a,b)=>a-b);const floor=all[all.length>>1];
+ const played=[],res=ins.midi.map((m0,i)=>{if(ch.f[i]<0)return null;const mm=m0+ch.f[i];played.push(mm);const sc=Math.max(peak(hz(mm)),peak(hz(mm)*2)-4);return {i,mm,ok:sc>floor+15}});
+ const expl=new Set();played.forEach(p=>[0,12,19,24,28,31,36].forEach(k=>expl.add(p+k)));
+ const semis=[];for(let k=40;k<=88;k++)semis.push([k,peak(hz(k))]);const top=Math.max(...semis.map(x=>x[1]));
+ const pcs=new Set(played.map(p=>p%12));
+ const extra=semis.filter(([k,v],j)=>v>top-9&&v>floor+15&&!expl.has(k)&&!pcs.has(k%12)&&(j===0||v>=semis[j-1][1])&&(j===semis.length-1||v>=semis[j+1][1])).map(([k])=>NN[k%12]);
+ const miss=res.filter(r=>r&&!r.ok);return {res,extra,miss,ok:!miss.length}}
+function chipsHTML(J){const ins=I(),N=ins.midi.length;return ins.midi.map((_,i)=>{const r=J.res[i];return r?`<span class="${r.ok?'y':'n'}">${N-i}ª ${NN[r.mm%12]} ${r.ok?'✓':'✗'}</span>`:`<span>${N-i}ª ×</span>`}).join('')}
+async function snapJudge(c){const m=MIC,n=m.fb.length,acc=new Float64Array(n);for(let k=0;k<4;k++){m.f.getFloatFrequencyData(m.fb);for(let i=0;i<n;i++)acc[i]+=10**(m.fb[i]/10);await wait(45)}return judge(acc,4,c)}
+
 let checking=false;
 async function check(name,chkId,msgId){if(checking)return;const out=$(msgId),box=$(chkId);box.innerHTML='';stop();let m;
  try{m=await mic()}catch(e){out.textContent=micErr;return}
@@ -421,19 +498,12 @@ async function check(name,chkId,msgId){if(checking)return;const out=$(msgId),box
  out.textContent='Escuchando…';await wait(120);
  const n=m.fb.length,acc=new Float64Array(n);for(let k=0;k<8;k++){m.f.getFloatFrequencyData(m.fb);for(let i=0;i<n;i++)acc[i]+=10**(m.fb[i]/10);await wait(70)}
  checking=false;
- const ins=I(),ch=ins.chords[name],hzb=AC.sampleRate/m.f.fftSize,db=i=>10*Math.log10(acc[i]/8+1e-20);
- const peak=f=>{let mx=-200;for(let i=Math.floor(f*.985/hzb);i<=Math.ceil(f*1.015/hzb);i++)mx=Math.max(mx,db(i));return mx};
- const lo=Math.floor(60/hzb),hi=Math.floor(1500/hzb),all=[];for(let i=lo;i<hi;i++)all.push(db(i));all.sort((a,b)=>a-b);const floor=all[all.length>>1];
- const N=ins.midi.length,played=[],res=ins.midi.map((m0,i)=>{if(ch.f[i]<0)return null;const mm=m0+ch.f[i];played.push(mm);const sc=Math.max(peak(hz(mm)),peak(hz(mm)*2)-4);return {i,mm,ok:sc>floor+15}});
- const expl=new Set();played.forEach(p=>[0,12,19,24,28,31,36].forEach(k=>expl.add(p+k)));
- const semis=[];for(let k=40;k<=88;k++)semis.push([k,peak(hz(k))]);const top=Math.max(...semis.map(x=>x[1]));
- const pcs=new Set(played.map(p=>p%12));
- const extra=semis.filter(([k,v],j)=>v>top-9&&v>floor+15&&!expl.has(k)&&!pcs.has(k%12)&&(j===0||v>=semis[j-1][1])&&(j===semis.length-1||v>=semis[j+1][1])).map(([k])=>NN[k%12]);
- box.innerHTML=ins.midi.map((_,i)=>{const r=res[i];return r?`<span class="${r.ok?'y':'n'}">${N-i}ª ${NN[r.mm%12]} ${r.ok?'✓':'✗'}</span>`:`<span>${N-i}ª ×</span>`}).join('');
+ const J=judge(acc,8,name),res=J.res,extra=J.extra,N=I().midi.length;box.innerHTML=chipsHTML(J);
  const miss=res.filter(r=>r&&!r.ok),ex=[...new Set(extra)];
  out.textContent=!miss.length&&!ex.length?'¡Suena limpio! Todas las cuerdas se oyen.':S.lang==='eu'?[miss.length?`${miss.map(r=>N-r.i+'. ('+NN[r.mm%12]+')').join(', ')} ${miss.length>1?'hariek ez dute':'hariak ez du'} ondo jotzen: baliteke hatz batek ukitzea, gutxi estututa egotea edo beste traste batean sakatuta egotea.`:'',ex.length?`${ex.join(', ')} entzuten ${ex.length>1?'dira, eta ez daude':'da, eta ez dago'} akordean: hatzen bat traste edo hari okerrean?`:''].join(' ')+' (Gutxi gorabeherako egiaztapena.)':
   [miss.length?`No suena${miss.length>1?'n bien las cuerdas':' bien la cuerda'} ${miss.map(r=>N-r.i+'ª ('+NN[r.mm%12]+')').join(', ')}: puede estar apagada porque un dedo la roza, poco apretada o pisada en otro traste.`:'',
    ex.length?`Se oye ${ex.join(', ')}, que no pertenece${ex.length>1?'n':''} al acorde: ¿algún dedo en el traste o la cuerda equivocados?`:''].join(' ')+' (Comprobación aproximada.)'}
+$('lsn').onchange=()=>{$('acc').disabled=$('lsn').checked};
 $('pCk').onclick=()=>shown.now&&check(shown.now,'pChk','pMsg');
 
 /* ---------- quiz ---------- */
@@ -519,12 +589,124 @@ function drawGuideEU(){const g=S.inst==='guitarra',ex=g?'Am':'G',bar=g?'F':'Bb',
   <p>Egunean hamar minutuk astean ordubetek baino gehiago ematen dute. Lehen egunetan hatz-mamiak minduko zaizkizu: normala da, eta aste pare batean pasatzen da.</p></div>`}
 $('gCards').onclick=e=>{const b=e.target.closest('button[data-n]');if(b)strum(b.dataset.n)};
 
+
+/* ---------- songs ---------- */
+const SONGS=[
+ {id:'martinillo',t:'Martinillo',o:['Tradicional','Herrikoia'],m:4,bpm:96,txt:`[C]Martinillo, [G7]Martinillo,
+[C]¿dónde estás? [G7]¿Dónde estás?
+[C]Toca la campana, [G7]toca la campana:
+[C]din, don, dan. [G7:2]Din, don, [C:2]dan.`},
+ {id:'arroz',t:'Arroz con leche',o:['Tradicional','Herrikoia'],m:4,bpm:84,txt:`[C]Arroz con leche, [C]me quiero casar
+[G7]con una señorita [C]de San Nicolás.
+[C]Que sepa coser, [C]que sepa bordar,
+[G7]que sepa abrir la puerta [C]para ir a jugar.`},
+ {id:'cumple',t:'Cumpleaños feliz',o:['Melodía de 1893 (Hill)','1893ko melodia (Hill)'],m:3,bpm:100,txt:`[C]Cumpleaños fe[G7]liz,
+[G7]te deseamos a [C]ti,
+[C]cumpleaños, (tu [F]nombre),
+[C]cumpleaños [G7]fe[C]liz.`},
+ {id:'maritxu',t:'Maritxu nora zoaz',o:['Herrikoia (euskara)','Herrikoia'],m:4,bpm:88,txt:`[C]Maritxu nora zoaz, [G7]eder galant ori?
+[G7]Iturrira, Bartolo, [C]nai badezu etorri.
+[C]Maritxu, baldin asmo [G7]badezu ezkontzia,
+[G7]lendabiziko nitzaz [C]oroitu zaitia.`},
+ {id:'grace',t:'Amazing Grace',o:['John Newton, 1779','John Newton, 1779'],m:3,bpm:78,txt:`[G]Amazing [G]grace! How [C]sweet the [G]sound
+[G]That saved a [G]wretch like [D]me! [D]
+[G]I once was [G]lost, but [C]now am [G]found;
+[G]Was blind, but [D]now I [G]see. [G]`}];
+function parseSong(txt,m){const bars=[];txt.split('\n').forEach((ln,li)=>{const pre=ln.split('[')[0];if(pre.trim())bars.push({c:bars.length?bars[bars.length-1].c:'',b:m,txt:pre,line:li});
+ const re=/\[([^\]:]*)(?::(\d+))?\]([^\[]*)/g;let x;while(x=re.exec(ln))bars.push({c:x[1].trim(),b:Math.min(16,Math.max(1,+(x[2]||m))),txt:x[3],line:li})});return bars}
+const allSongs=()=>[...SONGS,...(S.my||[]).map(x=>({...x,o:['Tuya','Zurea'],mine:1}))];
+let song=null;
+function drawSongs(){$('sH').textContent=LG('Canciones','Abestiak');
+ $('sP').textContent=LG('Toca con la letra delante: la barra naranja avanza al ritmo y encima de cada trozo ves el acorde. Letras tradicionales o de dominio público; los acordes y la división en compases son un arreglo sencillo de JO!.','Jo letra aurrean duzula: barra laranja erritmoan aurreratzen da eta zati bakoitzaren gainean akordea ikusten duzu. Letra herrikoiak edo jabari publikokoak; akordeak eta konpasen banaketa JO!-ren moldaketa xumea dira.');
+ $('sBpmT').textContent=LG('Velocidad','Abiadura');$('smetT').textContent=LG('Metrónomo','Metronomoa');$('saccT').textContent=LG('La app toca contigo','Aplikazioak zurekin jotzen du');$('slsnT').textContent=LG('Escúchame','Entzun iezadazu');
+ $('sNextL').textContent=LG('Siguiente','Hurrengoa');
+ const L=allSongs();if(!song||!L.find(x=>x.id===song.id))loadSong(L[0].id);
+ $('slist').innerHTML=L.map(x=>{const ch=[...new Set(parseSong(x.txt,x.m).map(b=>b.c).filter(Boolean))];return `<button class="sc ${x.id===song.id?'on':''}" data-s="${esc(x.id)}"><b>${esc(x.t)}</b><small>${esc(LG(x.o[0],x.o[1]))} · ${ch.map(esc).join(' ')}</small>${(S.sdone||{})[x.id]?`<br><small class="done">✓ ${LG('Completada','Eginda')}</small>`:''}</button>`}).join('');
+ drawEditor()}
+function loadSong(id){if(run&&run.mode==='s')stop();const x=allSongs().find(y=>y.id===id);if(!x)return;song={...x,bars:parseSong(x.txt,x.m)};
+ $('sTitle').textContent=x.t;$('sBpm').value=x.bpm;$('sBpmV').textContent=x.bpm;$('sStat').textContent=LG('Pulsa ▶ para empezar','Sakatu ▶ hasteko');$('sChk').innerHTML='';$('sMsg').textContent='';
+ const miss=[...new Set(song.bars.map(b=>b.c).filter(c=>c&&!I().chords[c]))];if(miss.length)$('sMsg').textContent=LG('Acordes que JO! aún no tiene para este instrumento: ','JO!-k tresna honetarako oraindik ez dituen akordeak: ')+miss.join(', ');
+ const lines={};song.bars.forEach((b,k)=>{(lines[b.line]=lines[b.line]||[]).push(`<span class="kb" data-k="${k}"><i>${esc(b.c)}</i><span>${esc(b.txt.trim())||'&nbsp;'}</span></span>`)});
+ $('lyr').innerHTML=Object.keys(lines).map(l=>`<div class="ln" data-l="${l}">${lines[l].join('')}</div>`).join('');$('lyr').scrollTop=0;
+ const f=song.bars.find(b=>b.c),n2=song.bars.find(b=>b.c&&b.c!==(f&&f.c));sSet(f?f.c:'',n2?n2.c:(f?f.c:''));
+ document.querySelectorAll('#slist .sc').forEach(b=>b.classList.toggle('on',b.dataset.s===id))}
+let sShown={};
+function sSet(n,nx){if(sShown.n!==n){$('sDg').innerHTML=diag(n);$('sName').textContent=n||'·';sShown.n=n}if(sShown.x!==nx){$('sNextDg').innerHTML=diag(nx);$('sNextName').textContent=nx||'·';sShown.x=nx}}
+function nextChord(k){const c=song.bars[k].c;for(let j=k+1;j<song.bars.length;j++)if(song.bars[j].c&&song.bars[j].c!==c)return song.bars[j].c;return ''}
+function sPlay(){if(run&&run.mode==='s'){stop();return}if(!song)return;const bars=song.bars.filter(b=>b.b>0);if(!bars.length)return;sShown={};
+ begin(mkRun(song.bars,{mode:'s',loop:false,pat:PATS[1][1],bpm:()=>+$('sBpm').value,met:()=>$('smet').checked,acc:()=>$('sacc').checked,lsn:$('slsn').checked,
+  onStart:()=>{$('sgo').textContent='■';$('sChk').innerHTML=''},
+  onStop:()=>{$('sgo').textContent='▶';document.querySelectorAll('#lyr .kb.on').forEach(b=>{b.classList.remove('on')})},
+  onBeat:sBeat,onEnd:sEnd,onJudge:(c,res,r)=>{$('sChk').innerHTML=chipsHTML(res);$('sMsg').textContent=judgeTxt(c,res,r)},onMsg:m=>{$('sMsg').textContent=m}}))}
+let sCur=-1;
+function sBeat(e,r){if(e.st<0){$('sStat').textContent='Prepárate… '+(4-Math.floor((e.st+8)/2));sCur=-1;document.querySelectorAll('#lyr .ln').forEach(l=>l.classList.remove('cur'));return}
+ const k=e.k,b=song.bars[k];sSet(b.c,nextChord(k));$('sStat').textContent='Tiempo '+(Math.floor(e.off/2)+1);
+ const el=document.querySelector(`#lyr .kb[data-k="${k}"]`);if(!el)return;
+ if(sCur!==k){document.querySelectorAll('#lyr .kb').forEach(x=>{x.classList.remove('on');if(+x.dataset.k<k)x.style.setProperty('--p','100%');else x.style.setProperty('--p','0%')});el.classList.add('on');
+  const ln=el.parentElement;if(!ln.classList.contains('cur')){document.querySelectorAll('#lyr .ln').forEach(l=>l.classList.remove('cur'));ln.classList.add('cur');const box=$('lyr');box.scrollTop=Math.max(0,ln.offsetTop-box.offsetTop-box.clientHeight/3)}sCur=k}
+ el.style.setProperty('--p',((e.off+1)/(b.b*2)*100)+'%')}
+function sEnd(){S.sdone=S.sdone||{};S.sdone[song.id]=1;save();$('sStat').textContent=LG('¡Canción completada!','Abestia eginda!');drawSongs();checkMedals()}
+$('slist').onclick=e=>{const b=e.target.closest('.sc');if(b){loadSong(b.dataset.s);if(innerWidth<900)scrollTo({top:0,behavior:'smooth'})}};
+$('sgo').onclick=sPlay;$('sBpm').oninput=()=>{$('sBpmV').textContent=$('sBpm').value};
+$('slsn').onchange=()=>{$('sacc').disabled=$('slsn').checked};
+$('sDg').onclick=()=>sShown.n&&strum(sShown.n);
+function drawEditor(){const my=S.my||[];$('sed').innerHTML=`<summary>${LG('Añade tu propia canción','Gehitu zure abestia')}</summary>
+ <p style="color:var(--mut);max-width:70ch">${LG('Escribe el acorde entre corchetes justo antes del trozo de letra donde cambia: cada acorde dura un compás. Para que dure menos, añade los tiempos: <b>[G7:2]</b>. Un salto de línea es una línea nueva de la letra.','Idatzi akordea kortxete artean, aldatzen den letra-zatiaren aurrean: akorde bakoitzak konpas bat irauten du. Gutxiago iraun dezan, gehitu denborak: <b>[G7:2]</b>. Lerro-jauzi bat letraren lerro berria da.')}</p>
+ <div class="tg"><input id="eT" placeholder="${LG('Título','Izenburua')}" style="flex:1;min-width:180px"><label style="gap:6px">${LG('Compás','Konpasa')} <select id="eM"><option value="4">4/4</option><option value="3">3/4</option></select></label><label style="gap:6px">${LG('Pulsos','Pultsuak')} <input id="eB" type="number" min="40" max="160" value="80" style="width:80px"></label></div>
+ <textarea id="eX" placeholder="[C]Primera línea de [G7]la canción&#10;[C]segunda [F]línea"></textarea>
+ <div class="tg"><button class="pri" id="eS">${LG('Guardar canción','Gorde abestia')}</button></div>
+ ${my.length?`<p><b>${LG('Tus canciones','Zure abestiak')}</b></p>`+my.map(x=>`<div class="tg"><span style="flex:1">${esc(x.t)}</span><button data-e="${esc(x.id)}">${LG('Editar','Editatu')}</button><button data-d="${esc(x.id)}">${LG('Borrar','Ezabatu')}</button></div>`).join(''):''}`;
+ $('eS').onclick=()=>{const t=$('eT').value.trim(),x=$('eX').value;if(!t||!x.trim())return;S.my=S.my||[];const id=$('eS').dataset.id||('u'+Date.now());const o={id,t,m:+$('eM').value,bpm:Math.min(160,Math.max(40,+$('eB').value||80)),txt:x};
+  const i=S.my.findIndex(y=>y.id===id);if(i>=0)S.my[i]=o;else S.my.push(o);save();song=null;drawSongs();loadSong(id)};
+ $('sed').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const x=S.my.find(y=>y.id===b.dataset.e);$('eT').value=x.t;$('eM').value=x.m;$('eB').value=x.bpm;$('eX').value=x.txt;$('eS').dataset.id=x.id});
+ $('sed').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.my=S.my.filter(y=>y.id!==b.dataset.d);save();song=null;drawSongs()})}
+
+/* ---------- progress & medals ---------- */
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function addLog(sec){if(!(sec>2))return;S.log=S.log||{};const k=dkey();S.log[k]=(S.log[k]||0)+Math.round(sec);save();checkMedals()}
+function stats(){const lg=S.log||{},tot=Object.values(lg).reduce((a,b)=>a+b,0);let streak=0;const d=new Date();if(!(lg[dkey(d)]>=60))d.setDate(d.getDate()-1);while(lg[dkey(d)]>=60){streak++;d.setDate(d.getDate()-1)}
+ const dn=S.done||{},les=Math.max(0,...Object.values(dn).map(a=>a.length));const all=Object.keys(INST).some(k=>(dn[k]||[]).length>=INST[k].lessons.length);
+ return {total:tot,today:lg[dkey()]||0,streak,days:Object.values(lg).filter(v=>v>=60).length,lessons:les,allLessons:all,songs:Object.keys(S.sdone||{}).length,best:Math.max(0,...Object.values(S.best||{})),clean:S.cleanBest||0}}
+const MED=[
+ {id:'tarrega',n:'Francisco Tárrega',y:'1852–1909',ic:'g',c:['#e07b39','#1f8a8a'],req:['Practica tu primer minuto','Praktikatu zure lehen minutua'],ok:s=>s.total>=60,
+  f:['De Vila-real. Sentó las bases de la técnica moderna de la guitarra clásica y compuso «Recuerdos de la Alhambra».','Vila-realgoa. Gitarra klasikoaren teknika modernoaren oinarriak ezarri zituen eta «Recuerdos de la Alhambra» konposatu zuen.']},
+ {id:'laboa',n:'Mikel Laboa',y:'1934–2008',ic:'g',c:['#c0392b','#2e7d32'],req:['Completa 3 lecciones','Egin 3 ikasgai'],ok:s=>s.lessons>=3,
+  f:['Donostiarra. Renovó la canción vasca con su voz y su guitarra.','Donostiarra. Euskal kantagintza berritu zuen bere ahotsarekin eta gitarrarekin.']},
+ {id:'iz',n:'Israel Kamakawiwoʻole',y:'1959–1997',ic:'u',c:['#1f8a8a','#f3c29b'],req:['Toca una canción entera','Jo abesti oso bat'],ok:s=>s.songs>=1,
+  f:['Hawaiano. Su versión al ukelele de «Over the Rainbow» dio la vuelta al mundo.','Hawaiikoa. «Over the Rainbow» abestiaren ukelele-bertsioa mundu osoan zabaldu zen.']},
+ {id:'django',n:'Django Reinhardt',y:'1910–1953',ic:'g',c:['#3f4b68','#e07b39'],req:['Practica 3 días seguidos','Praktikatu 3 egun jarraian'],ok:s=>s.streak>=3,
+  f:['Tras un incendio perdió la movilidad de dos dedos de la mano izquierda; reinventó su técnica con los otros dos y creó el jazz manouche.','Sute baten ondorioz ezkerreko eskuko bi hatzen mugikortasuna galdu zuen; beste biekin bere teknika berrasmatu eta jazz manouchea sortu zuen.']},
+ {id:'segovia',n:'Andrés Segovia',y:'1893–1987',ic:'g',c:['#7a4b2a','#e6b84a'],req:['Suma 60 minutos de práctica','Bildu 60 minutuko praktika'],ok:s=>s.total>=3600,
+  f:['De Linares. Llevó la guitarra clásica a las grandes salas de concierto del mundo.','Linarestarra. Gitarra klasikoa munduko kontzertu-areto handietara eraman zuen.']},
+ {id:'carter',n:'Maybelle Carter',y:'1909–1978',ic:'g',c:['#2a9d9d','#c0392b'],req:['Encadena 10 acordes limpios con «Escúchame»','Kateatu 10 akorde garbi «Entzun iezadazu» aukerarekin'],ok:s=>s.clean>=10,
+  f:['Con la Carter Family creó el «Carter scratch»: melodía en las cuerdas graves y rasgueo en las agudas.','Carter Familiarekin «Carter scratch» sortu zuen: melodia hari baxuetan eta zarrasta hari meheetan.']},
+ {id:'paco',n:'Paco de Lucía',y:'1947–2014',ic:'g',c:['#b03a2e','#141b2d'],req:['Haz 20 cambios en un minuto','Egin 20 aldaketa minutu batean'],ok:s=>s.best>=20,
+  f:['De Algeciras. Revolucionó el flamenco; «Entre dos aguas» (1973) lo dio a conocer en todo el mundo.','Algecirasekoa. Flamenkoa irauli zuen; «Entre dos aguas» (1973) lanak mundu osoan ezagun egin zuen.']},
+ {id:'yepes',n:'Narciso Yepes',y:'1927–1997',ic:'g',c:['#141b2d','#e6b84a'],req:['Completa todas las lecciones de un instrumento','Egin tresna baten ikasgai guztiak'],ok:s=>s.allLessons,
+  f:['De Lorca. Ideó con el lutier José Ramírez la guitarra de diez cuerdas y popularizó el «Romance» de «Juegos prohibidos» (1952).','Lorcakoa. José Ramírez lutierrarekin hamar hariko gitarra asmatu zuen, eta «Juegos prohibidos» (1952) filmeko «Romance» ezagun egin zuen.']}];
+function medalSVG(m){const ini=m.n.split(' ').filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)).map(w=>w[0]).join('').slice(0,2),sc=m.ic==='u'?.78:1;
+ return `<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M36 0h20l14 56H50z" fill="${m.c[0]}"/><path d="M64 0h20L70 56H50z" fill="${m.c[1]}"/>
+ <circle cx="60" cy="96" r="46" fill="#e6b84a" stroke="#a87b22" stroke-width="4"/><circle cx="60" cy="96" r="37" fill="#f4d27a" stroke="#c99a35" stroke-width="2"/>
+ <g transform="translate(60 92) rotate(-28) scale(${sc})" fill="#141b2d"><circle cy="12" r="14"/><circle cy="-5" r="10.5"/><rect x="-3" y="-38" width="6" height="30" rx="1"/><rect x="-5" y="-48" width="10" height="11" rx="2.5"/><circle cy="4" r="4.2" fill="#f4d27a"/><rect x="-6" y="16" width="12" height="2.5" fill="#f4d27a"/></g>
+ <text x="60" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#7a5512">${ini}</text></svg>`}
+function checkMedals(){const st=stats();S.medals=S.medals||[];const nw=MED.filter(m=>m.ok(st)&&!S.medals.includes(m.id));if(!nw.length)return;nw.forEach(m=>S.medals.push(m.id));save();
+ const m=nw[0],t=$('toast');t.innerHTML=medalSVG(m)+`<div><b>${LG('¡Nueva medalla!','Domina berria!')}</b><br>${esc(m.n)}</div>`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},5000);if(location.hash==='#progreso')drawProg()}
+function drawProg(){const st=stats(),lg=S.log||{},days=[],wd=LG('DLMXJVS','IAAAOOL');
+ for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({m:Math.round((lg[dkey(d)]||0)/60),w:S.lang==='eu'?['Ig','Al','Ar','Az','Og','Or','Lr'][d.getDay()]:wd[d.getDay()]})}
+ const mx=Math.max(10,...days.map(d=>d.m)),earned=S.medals||[];
+ $('prog-w').innerHTML=`<h2>${LG('Tu progreso','Zure aurrerapena')}</h2><p style="color:var(--mut);max-width:68ch">${LG('Cuenta el tiempo que tocas en Practicar, Canciones y Cambios en un minuto. Los datos se guardan solo en este dispositivo.','Praktikatu, Abestiak eta Aldaketak minutu batean ataletan jotzen duzun denbora zenbatzen du. Datuak gailu honetan bakarrik gordetzen dira.')}</p>
+ <div class="kp"><div><b>${Math.round(st.today/60)}</b><span>${LG('minutos hoy','minutu gaur')}</span></div><div><b>${Math.round(st.total/60)}</b><span>${LG('minutos en total','minutu guztira')}</span></div><div><b>${st.streak}</b><span>${LG('días seguidos','egun jarraian')}</span></div><div><b>${st.songs}</b><span>${LG('canciones completadas','abesti eginda')}</span></div><div><b>${st.best}</b><span>${LG('récord de cambios por minuto','aldaketen errekorra minutuko')}</span></div><div><b>${st.clean}</b><span>${LG('acordes limpios seguidos (récord)','akorde garbi jarraian (errekorra)')}</span></div></div>
+ <h3 style="margin:8px 0 10px">${LG('Últimos 14 días (minutos)','Azken 14 egunak (minutuak)')}</h3>
+ <div class="days">${days.map(d=>`<div title="${d.m} min"><i style="height:${d.m/mx*100}%"></i><small>${d.w}</small></div>`).join('')}</div>
+ <h3 style="margin:8px 0 10px">${LG('Medallas','Dominak')} · ${earned.length}/${MED.length}</h3>
+ <div class="meds">${MED.map(m=>{const on=earned.includes(m.id);return `<div class="md ${on?'on':'off'}">${medalSVG(m)}<div><b>${esc(m.n)}</b><div class="y">${m.y}</div><div class="rq">${on?'✓ ':''}${esc(LG(m.req[0],m.req[1]))}</div><p>${esc(LG(m.f[0],m.f[1]))}</p></div></div>`}).join('')}</div>`}
+
 /* ---------- routing & instrument ---------- */
-const VIEWS=['empieza','practicar','lecciones','acordes','afinador','juego'];
+const VIEWS=['empieza','practicar','canciones','progreso','lecciones','acordes','afinador','juego'];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v=S.seen?'practicar':'empieza';if(v==='empieza'&&!S.seen){S.seen=1;save()}VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v!=='practicar')stop();if(v!=='afinador')stopRef();if(v==='juego'&&!qa)newQ()}
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(run&&((run.mode==='p'&&v!=='practicar')||(run.mode==='s'&&v!=='canciones')))stop();if(v==='progreso')drawProg();if(v!=='afinador')stopRef();if(v==='juego'&&!qa)newQ()}
 function setInst(i){stop();stopRef();S.inst=i;save();loadS(i);voices.length=0;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.i===i));
- fillSrc();showIdle();drawPat();fillMin();drawLessons();drawChords();drawStrs();drawGuide();qa=null;qs=0;if(location.hash==='#juego')newQ()}
+ fillSrc();showIdle();drawPat();fillMin();drawLessons();drawChords();drawStrs();drawGuide();song=null;drawSongs();qa=null;qs=0;if(location.hash==='#juego')newQ()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setInst(b.dataset.i));
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(e.code!=='Space'||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;const v=location.hash.slice(1)||'practicar';if(v!=='practicar')return;e.preventDefault();if(mm)$('tap').click();else run?stop():start()});
@@ -535,7 +717,7 @@ $('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('in
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
 
 /* ---------- euskara ---------- */
-{const EU={"Empieza": "Hasi", "Practicar": "Praktikatu", "Lecciones": "Ikasgaiak", "Acordes": "Akordeak", "Afinador": "Afinagailua", "Juego": "Jokoa", "Guitarra": "Gitarra", "Ukelele": "Ukelelea", "Instalar": "Instalatu", "En iPhone o iPad: toca el botón Compartir de Safari y elige «Añadir a pantalla de inicio».": "iPhone edo iPad gailuetan: sakatu Safariren Partekatu botoia eta aukeratu «Gehitu hasierako pantailan».", "@Instrumento": "Tresna", "@Más lento": "Motelago", "@Más rápido": "Azkarrago", "@Primer acorde": "Lehen akordea", "@Segundo acorde": "Bigarren akordea", "@Quitar": "Kendu", "Ahora": "Orain", "Siguiente": "Hurrengoa", "Pulsa Empezar o la barra espaciadora": "Sakatu Hasi edo zuriune-barra", "▶ Escuchar": "▶ Entzun", "Nota a nota": "Notaz nota", "Secuencia de acordes": "Akorde-segida", "Velocidad (pulsos por minuto)": "Abiadura (pultsu minutuko)", "Duración de cada acorde": "Akorde bakoitzaren iraupena", "2 tiempos": "2 denbora", "1 compás (4 tiempos)": "Konpas 1 (4 denbora)", "2 compases": "2 konpas", "Rasgueo": "Zarrasta", "Un rasgueo por compás": "Zarrasta bat konpaseko", "Abajo en cada tiempo": "Behera denbora bakoitzean", "Abajo y arriba": "Behera eta gora", "Empezar": "Hasi", "Parar": "Gelditu", "Metrónomo": "Metronomoa", "La app toca contigo": "Aplikazioak zurekin jotzen du", "Comprobar mi acorde": "Egiaztatu nire akordea", "Tu secuencia (toca un acorde para quitarlo)": "Zure segida (sakatu akorde bat kentzeko)", "Añadir": "Gehitu", "vacía": "hutsik", "Cambios en un minuto": "Aldaketak minutu batean", "El ejercicio que más acelera el progreso: elige dos acordes, cambia entre ellos durante 60 segundos y toca el botón (o la barra espaciadora) cada vez que suene limpio el nuevo acorde. Tu récord queda guardado en este navegador.": "Aurrerapena gehien azkartzen duen ariketa: aukeratu bi akorde, aldatu batetik bestera 60 segundoz eta sakatu botoia (edo zuriune-barra) akorde berria garbi entzuten den bakoitzean. Zure errekorra nabigatzaile honetan gordetzen da.", "Empezar minuto": "Hasi minutua", "¡Cambio!": "Aldaketa!", "Aún sin récords": "Oraindik ez dago errekordik", "Progresiones": "Akorde-segidak", "Personal": "Pertsonala", "Mi secuencia": "Nire segida", "Pop en Sol (I–V–vi–IV)": "Pop, Sol tonuan (I–V–vi–IV)", "Pop en Do (I–V–vi–IV)": "Pop, Do tonuan (I–V–vi–IV)", "Años cincuenta en Do": "50eko hamarkada, Do tonuan", "Folk en Re": "Folka, Re tonuan", "Folk en Sol": "Folka, Sol tonuan", "Menor en La": "La minor tonua", "Blues en La (12 compases)": "Bluesa, La tonuan (12 konpas)", "¡Cambia ya!": "Aldatu orain!", "Ruta de guitarra": "Gitarraren ibilbidea", "Ruta de ukelele": "Ukelelearen ibilbidea", "Cada lección añade uno o dos acordes y una idea técnica. Pasa a la siguiente cuando puedas cambiar entre los acordes a 60 pulsos sin parar el ritmo.": "Ikasgai bakoitzak akorde bat edo bi eta ideia tekniko bat gehitzen ditu. Igaro hurrengora akordeen artean 60 pultsuan aldatzeko gai zarenean, erritmoa eten gabe.", "Marcar como hecha": "Markatu eginda", "Marcar como pendiente": "Markatu egiteke", "nuevo": "berria", "Tus dos primeros acordes": "Zure lehen bi akordeak", "Apoya la yema justo detrás del traste, no encima ni en medio de la casilla, y arquea los dedos para no apagar la cuerda vecina. Toca cuerda a cuerda para comprobar que todas suenan.": "Jarri hatz-mamia trastearen atzean bertan, ez gainean ezta bi trasteen erdian ere, eta okertu hatzak ondoko haria ez itzaltzeko. Jo hariz hari, denek soinua ematen dutela egiaztatzeko.", "La familia de Re": "Re-ren familia", "En La los tres dedos caben en el traste 2 si los escalonas en diagonal. En Re no toques las dos cuerdas graves: empieza el rasgueo en la cuarta.": "La-n hiru hatzak 2. trastean sartzen dira, diagonalean mailakatzen badituzu. Re-n ez jo bi hari baxuenak: hasi zarrasta laugarrenean.", "Mi mayor": "Mi maiorra", "La forma de Mi es la de La menor desplazada una cuerda hacia el grave. Mueve la mano entera sin deshacer la forma: es tu primer cambio «en bloque».": "Mi-ren forma La minorrarena da, hari bat baxurantz lekualdatuta. Mugitu esku osoa forma desegin gabe: hori da zure lehen aldaketa «blokean».", "Sol y Do": "Sol eta Do", "Mira el siguiente acorde antes de llegar a él y coloca primero el dedo que viaja más lejos. Si hay un dedo que no cambia de sitio, úsalo como ancla.": "Begiratu hurrengo akordeari iritsi aurretik, eta jarri lehenik urrunen joan behar duen hatza. Lekuz aldatzen ez den hatzik badago, erabili aingura gisa.", "Tu primera progresión": "Zure lehen akorde-segida", "La mano derecha nunca se detiene: sigue el vaivén aunque llegues tarde al acorde. Un cambio imperfecto a tiempo vale más que uno perfecto que rompe el pulso.": "Eskuineko eskua ez da inoiz gelditzen: jarraitu kulunkan, akordera berandu iritsi arren. Garaiz egindako aldaketa akastun batek gehiago balio du pultsua hausten duen aldaketa perfektu batek baino.", "Séptimas y blues": "Zazpigarrenak eta bluesa", "Las séptimas tienen tensión y piden resolver. Practica el blues de 12 compases: es la base de medio siglo de música popular.": "Zazpigarrenek tentsioa dute eta ebazpena eskatzen dute. Landu 12 konpaseko bluesa: mende erdiko musika popularraren oinarria da.", "Re menor y Fa sin cejilla": "Re minorra eta Fa zubitorik gabe", "Fmaj7 es la puerta al Fa completo: misma posición de dedos 1, 2 y 3, sin cejilla. Rasguea solo las cuatro cuerdas agudas.": "Fmaj7 Fa osorako atea da: 1., 2. eta 3. hatzen posizio bera, zubitorik gabe. Zarrastatu lau hari meheenak bakarrik.", "La cejilla: Fa": "Zubitoa: Fa", "Gira el índice ligeramente sobre su canto y pégalo al traste. El pulgar, detrás del mástil a la altura del dedo medio; la fuerza viene del brazo, no de apretar más. Tardar semanas es normal.": "Biratu erakuslea apur bat bere ertzaren gainean eta itsatsi trasteari. Erpurua, mastilaren atzean, hatz luzearen parean; indarra besotik dator, ez gehiago estutzetik. Asteak behar izatea normala da.", "Si menor": "Si minorra", "La misma cejilla, ahora en el traste 2 y sin la sexta cuerda. Practica primero la forma sin rasguear, quitando y poniendo los dedos.": "Zubito bera, orain 2. trastean eta seigarren haririk gabe. Landu lehenik forma zarrastatu gabe, hatzak kendu eta jarriz.", "Do y La menor": "Do eta La minorra", "Dos acordes de un solo dedo. Sujeta el ukelele contra el cuerpo con el antebrazo derecho para que la mano izquierda quede libre.": "Hatz bakarreko bi akorde. Eutsi ukeleleari gorputzaren kontra eskuineko besaurrearekin, ezkerreko eskua libre gera dadin.", "Fa": "Fa", "Fa es La menor más un dedo: deja el dedo 2 donde está y añade el índice en la segunda cuerda.": "Fa La minorra gehi hatz bat da: utzi 2. hatza dagoen lekuan eta gehitu erakuslea bigarren harian.", "Sol: cuatro acordes, mil canciones": "Sol: lau akorde, mila abesti", "Sol forma un pequeño triángulo. Con Do, Sol, La menor y Fa puedes acompañar buena parte del repertorio pop.": "Sol-ek triangelu txiki bat osatzen du. Do, Sol, La minorra eta Fa-rekin pop errepertorioaren zati handi bat lagun dezakezu.", "Séptimas": "Zazpigarrenak", "Do7 suena como un Do que «quiere» ir a Fa; Sol7 empuja hacia Do. Escucha esa atracción al cambiar.": "Do7-k Fa-ra «joan nahi» duen Do baten soinua du; Sol7-k Do-rantz bultzatzen du. Entzun erakarpen hori aldatzean.", "Menores": "Minorrak", "Mi menor es el primero que usa tres dedos en tres trastes distintos: colócalos de agudo a grave.": "Mi minorra da hiru hatz hiru traste desberdinetan erabiltzen dituen lehena: jarri itzazu altuenetik baxuenera.", "Re y La": "Re eta La", "En Re los tres dedos se aprietan en el traste 2: inclínalos o prueba a hacerlo con una mini cejilla del índice.": "Re-n hiru hatzak 2. trastean estutzen dira: okertu itzazu edo saiatu erakuslearekin zubito txiki bat eginez.", "Mi7 y el tono menor": "Mi7 eta tonu minorra", "Mi7 es la dominante de La menor: la progresión Am–Dm–E7 aparece en tangos, boleros y canciones populares.": "Mi7 La minorraren dominantea da: Am–Dm–E7 segida tangoetan, boleroetan eta herri-abestietan agertzen da.", "Cejilla: Si bemol": "Zubitoa: Si bemol", "El índice tapa las dos cuerdas agudas en el traste 1. Apoya el canto del dedo, no la yema plana.": "Erakusleak bi hari meheenak estaltzen ditu 1. trastean. Jarri hatzaren ertza, ez hatz-mami laua.", "Toca un acorde para oírlo. El número dentro de cada punto es el dedo: 1 índice, 2 medio, 3 anular, 4 meñique. Una × indica cuerda que no se toca; un círculo, cuerda al aire.": "Sakatu akorde bat entzuteko. Puntu bakoitzaren barruko zenbakia hatza da: 1 erakuslea, 2 hatz luzea, 3 eraztun-hatza, 4 hatz txikia. × batek jotzen ez den haria adierazten du; zirkulu batek, hutsean jotzen den haria.", "Rasguear": "Zarrastatu", "Cuerda a cuerda": "Hariz hari", "Notas:": "Notak:", "Todos": "Guztiak", "Mayores": "Maiorrak", "Mayor": "Maiorra", "Menor": "Minorra", "Séptima": "Zazpigarrena", "Toca una cuerda en pantalla para oír su nota de referencia (suena en bucle hasta que vuelvas a tocarla) y gira la clavija hasta que tu cuerda y la referencia dejen de «batir». Afina siempre subiendo hacia la nota: si te pasas, baja un poco y vuelve a subir.": "Sakatu pantailako hari bat haren erreferentziazko nota entzuteko (behin eta berriz entzungo da berriro sakatu arte), eta biratu giltza zure hariak eta erreferentziak «taupadak» egiteari utzi arte. Afinatu beti notarantz igoz: pasatzen bazara, jaitsi pixka bat eta igo berriro.", "Afinador por micrófono": "Mikrofono bidezko afinagailua", "Usar micrófono": "Erabili mikrofonoa", "Parar micrófono": "Gelditu mikrofonoa", "Toca una cuerda cerca del micrófono": "Jo hari bat mikrofonotik gertu", "No he podido usar el micrófono. Revisa que el navegador tenga permiso (en el móvil: Ajustes → navegador → Micrófono).": "Ezin izan dut mikrofonoa erabili. Egiaztatu nabigatzaileak baimena duela (mugikorrean: Ezarpenak → nabigatzailea → Mikrofonoa).", "No he oído nada. Acerca el instrumento al micrófono y vuelve a probar.": "Ez dut ezer entzun. Hurbildu tresna mikrofonora eta saiatu berriro.", "Escuchando…": "Entzuten…", "¡Suena limpio! Todas las cuerdas se oyen.": "Garbi dago! Hari guztiak entzuten dira.", "Juego de acordes": "Akorde-jokoa", "Reconoce el acorde por su forma o, en modo oído, distingue si suena mayor, menor o de séptima. Una racha de diez seguidas significa que ya lo tienes.": "Ezagutu akordea bere formagatik edo, belarri-moduan, bereizi maiorra, minorra edo zazpigarrena den. Hamar jarraian asmatzen badituzu, menderatuta duzu.", "Por la forma": "Formagatik", "Por el oído": "Belarriz", "racha": "ratxa", "récord": "errekorra", "▶ Escuchar otra vez": "▶ Entzun berriro", "¡Bien!": "Ondo!", "Sonidos: FluidR3 GM, de Frank Wen, con licencia CC BY 3.0, vía midi-js-soundfonts.": "Soinuak: FluidR3 GM, Frank Wenena, CC BY 3.0 lizentziarekin, midi-js-soundfonts bidez.", "y": "eta", "Empieza aquí": "Hasi hemen", "Cinco minutos para entender los diagramas y saber qué hacer con cada mano. Las letras turquesas del diagrama explican cada elemento; los números naranjas son siempre los dedos. Toca cualquier diagrama para oírlo.": "Bost minutu diagramak ulertzeko eta esku bakoitzarekin zer egin jakiteko. Diagramako letra turkesek elementu bakoitza azaltzen dute; zenbaki laranjak beti hatzak dira. Sakatu edozein diagrama entzuteko."};
+{const EU={"Canciones": "Abestiak", "Progreso": "Aurrerapena", "Escúchame": "Entzun iezadazu", "Tiempo 1": "1. denbora", "Empieza": "Hasi", "Practicar": "Praktikatu", "Lecciones": "Ikasgaiak", "Acordes": "Akordeak", "Afinador": "Afinagailua", "Juego": "Jokoa", "Guitarra": "Gitarra", "Ukelele": "Ukelelea", "Instalar": "Instalatu", "En iPhone o iPad: toca el botón Compartir de Safari y elige «Añadir a pantalla de inicio».": "iPhone edo iPad gailuetan: sakatu Safariren Partekatu botoia eta aukeratu «Gehitu hasierako pantailan».", "@Instrumento": "Tresna", "@Más lento": "Motelago", "@Más rápido": "Azkarrago", "@Primer acorde": "Lehen akordea", "@Segundo acorde": "Bigarren akordea", "@Quitar": "Kendu", "Ahora": "Orain", "Siguiente": "Hurrengoa", "Pulsa Empezar o la barra espaciadora": "Sakatu Hasi edo zuriune-barra", "▶ Escuchar": "▶ Entzun", "Nota a nota": "Notaz nota", "Secuencia de acordes": "Akorde-segida", "Velocidad (pulsos por minuto)": "Abiadura (pultsu minutuko)", "Duración de cada acorde": "Akorde bakoitzaren iraupena", "2 tiempos": "2 denbora", "1 compás (4 tiempos)": "Konpas 1 (4 denbora)", "2 compases": "2 konpas", "Rasgueo": "Zarrasta", "Un rasgueo por compás": "Zarrasta bat konpaseko", "Abajo en cada tiempo": "Behera denbora bakoitzean", "Abajo y arriba": "Behera eta gora", "Empezar": "Hasi", "Parar": "Gelditu", "Metrónomo": "Metronomoa", "La app toca contigo": "Aplikazioak zurekin jotzen du", "Comprobar mi acorde": "Egiaztatu nire akordea", "Tu secuencia (toca un acorde para quitarlo)": "Zure segida (sakatu akorde bat kentzeko)", "Añadir": "Gehitu", "vacía": "hutsik", "Cambios en un minuto": "Aldaketak minutu batean", "El ejercicio que más acelera el progreso: elige dos acordes, cambia entre ellos durante 60 segundos y toca el botón (o la barra espaciadora) cada vez que suene limpio el nuevo acorde. Tu récord queda guardado en este navegador.": "Aurrerapena gehien azkartzen duen ariketa: aukeratu bi akorde, aldatu batetik bestera 60 segundoz eta sakatu botoia (edo zuriune-barra) akorde berria garbi entzuten den bakoitzean. Zure errekorra nabigatzaile honetan gordetzen da.", "Empezar minuto": "Hasi minutua", "¡Cambio!": "Aldaketa!", "Aún sin récords": "Oraindik ez dago errekordik", "Progresiones": "Akorde-segidak", "Personal": "Pertsonala", "Mi secuencia": "Nire segida", "Pop en Sol (I–V–vi–IV)": "Pop, Sol tonuan (I–V–vi–IV)", "Pop en Do (I–V–vi–IV)": "Pop, Do tonuan (I–V–vi–IV)", "Años cincuenta en Do": "50eko hamarkada, Do tonuan", "Folk en Re": "Folka, Re tonuan", "Folk en Sol": "Folka, Sol tonuan", "Menor en La": "La minor tonua", "Blues en La (12 compases)": "Bluesa, La tonuan (12 konpas)", "¡Cambia ya!": "Aldatu orain!", "Ruta de guitarra": "Gitarraren ibilbidea", "Ruta de ukelele": "Ukelelearen ibilbidea", "Cada lección añade uno o dos acordes y una idea técnica. Pasa a la siguiente cuando puedas cambiar entre los acordes a 60 pulsos sin parar el ritmo.": "Ikasgai bakoitzak akorde bat edo bi eta ideia tekniko bat gehitzen ditu. Igaro hurrengora akordeen artean 60 pultsuan aldatzeko gai zarenean, erritmoa eten gabe.", "Marcar como hecha": "Markatu eginda", "Marcar como pendiente": "Markatu egiteke", "nuevo": "berria", "Tus dos primeros acordes": "Zure lehen bi akordeak", "Apoya la yema justo detrás del traste, no encima ni en medio de la casilla, y arquea los dedos para no apagar la cuerda vecina. Toca cuerda a cuerda para comprobar que todas suenan.": "Jarri hatz-mamia trastearen atzean bertan, ez gainean ezta bi trasteen erdian ere, eta okertu hatzak ondoko haria ez itzaltzeko. Jo hariz hari, denek soinua ematen dutela egiaztatzeko.", "La familia de Re": "Re-ren familia", "En La los tres dedos caben en el traste 2 si los escalonas en diagonal. En Re no toques las dos cuerdas graves: empieza el rasgueo en la cuarta.": "La-n hiru hatzak 2. trastean sartzen dira, diagonalean mailakatzen badituzu. Re-n ez jo bi hari baxuenak: hasi zarrasta laugarrenean.", "Mi mayor": "Mi maiorra", "La forma de Mi es la de La menor desplazada una cuerda hacia el grave. Mueve la mano entera sin deshacer la forma: es tu primer cambio «en bloque».": "Mi-ren forma La minorrarena da, hari bat baxurantz lekualdatuta. Mugitu esku osoa forma desegin gabe: hori da zure lehen aldaketa «blokean».", "Sol y Do": "Sol eta Do", "Mira el siguiente acorde antes de llegar a él y coloca primero el dedo que viaja más lejos. Si hay un dedo que no cambia de sitio, úsalo como ancla.": "Begiratu hurrengo akordeari iritsi aurretik, eta jarri lehenik urrunen joan behar duen hatza. Lekuz aldatzen ez den hatzik badago, erabili aingura gisa.", "Tu primera progresión": "Zure lehen akorde-segida", "La mano derecha nunca se detiene: sigue el vaivén aunque llegues tarde al acorde. Un cambio imperfecto a tiempo vale más que uno perfecto que rompe el pulso.": "Eskuineko eskua ez da inoiz gelditzen: jarraitu kulunkan, akordera berandu iritsi arren. Garaiz egindako aldaketa akastun batek gehiago balio du pultsua hausten duen aldaketa perfektu batek baino.", "Séptimas y blues": "Zazpigarrenak eta bluesa", "Las séptimas tienen tensión y piden resolver. Practica el blues de 12 compases: es la base de medio siglo de música popular.": "Zazpigarrenek tentsioa dute eta ebazpena eskatzen dute. Landu 12 konpaseko bluesa: mende erdiko musika popularraren oinarria da.", "Re menor y Fa sin cejilla": "Re minorra eta Fa zubitorik gabe", "Fmaj7 es la puerta al Fa completo: misma posición de dedos 1, 2 y 3, sin cejilla. Rasguea solo las cuatro cuerdas agudas.": "Fmaj7 Fa osorako atea da: 1., 2. eta 3. hatzen posizio bera, zubitorik gabe. Zarrastatu lau hari meheenak bakarrik.", "La cejilla: Fa": "Zubitoa: Fa", "Gira el índice ligeramente sobre su canto y pégalo al traste. El pulgar, detrás del mástil a la altura del dedo medio; la fuerza viene del brazo, no de apretar más. Tardar semanas es normal.": "Biratu erakuslea apur bat bere ertzaren gainean eta itsatsi trasteari. Erpurua, mastilaren atzean, hatz luzearen parean; indarra besotik dator, ez gehiago estutzetik. Asteak behar izatea normala da.", "Si menor": "Si minorra", "La misma cejilla, ahora en el traste 2 y sin la sexta cuerda. Practica primero la forma sin rasguear, quitando y poniendo los dedos.": "Zubito bera, orain 2. trastean eta seigarren haririk gabe. Landu lehenik forma zarrastatu gabe, hatzak kendu eta jarriz.", "Do y La menor": "Do eta La minorra", "Dos acordes de un solo dedo. Sujeta el ukelele contra el cuerpo con el antebrazo derecho para que la mano izquierda quede libre.": "Hatz bakarreko bi akorde. Eutsi ukeleleari gorputzaren kontra eskuineko besaurrearekin, ezkerreko eskua libre gera dadin.", "Fa": "Fa", "Fa es La menor más un dedo: deja el dedo 2 donde está y añade el índice en la segunda cuerda.": "Fa La minorra gehi hatz bat da: utzi 2. hatza dagoen lekuan eta gehitu erakuslea bigarren harian.", "Sol: cuatro acordes, mil canciones": "Sol: lau akorde, mila abesti", "Sol forma un pequeño triángulo. Con Do, Sol, La menor y Fa puedes acompañar buena parte del repertorio pop.": "Sol-ek triangelu txiki bat osatzen du. Do, Sol, La minorra eta Fa-rekin pop errepertorioaren zati handi bat lagun dezakezu.", "Séptimas": "Zazpigarrenak", "Do7 suena como un Do que «quiere» ir a Fa; Sol7 empuja hacia Do. Escucha esa atracción al cambiar.": "Do7-k Fa-ra «joan nahi» duen Do baten soinua du; Sol7-k Do-rantz bultzatzen du. Entzun erakarpen hori aldatzean.", "Menores": "Minorrak", "Mi menor es el primero que usa tres dedos en tres trastes distintos: colócalos de agudo a grave.": "Mi minorra da hiru hatz hiru traste desberdinetan erabiltzen dituen lehena: jarri itzazu altuenetik baxuenera.", "Re y La": "Re eta La", "En Re los tres dedos se aprietan en el traste 2: inclínalos o prueba a hacerlo con una mini cejilla del índice.": "Re-n hiru hatzak 2. trastean estutzen dira: okertu itzazu edo saiatu erakuslearekin zubito txiki bat eginez.", "Mi7 y el tono menor": "Mi7 eta tonu minorra", "Mi7 es la dominante de La menor: la progresión Am–Dm–E7 aparece en tangos, boleros y canciones populares.": "Mi7 La minorraren dominantea da: Am–Dm–E7 segida tangoetan, boleroetan eta herri-abestietan agertzen da.", "Cejilla: Si bemol": "Zubitoa: Si bemol", "El índice tapa las dos cuerdas agudas en el traste 1. Apoya el canto del dedo, no la yema plana.": "Erakusleak bi hari meheenak estaltzen ditu 1. trastean. Jarri hatzaren ertza, ez hatz-mami laua.", "Toca un acorde para oírlo. El número dentro de cada punto es el dedo: 1 índice, 2 medio, 3 anular, 4 meñique. Una × indica cuerda que no se toca; un círculo, cuerda al aire.": "Sakatu akorde bat entzuteko. Puntu bakoitzaren barruko zenbakia hatza da: 1 erakuslea, 2 hatz luzea, 3 eraztun-hatza, 4 hatz txikia. × batek jotzen ez den haria adierazten du; zirkulu batek, hutsean jotzen den haria.", "Rasguear": "Zarrastatu", "Cuerda a cuerda": "Hariz hari", "Notas:": "Notak:", "Todos": "Guztiak", "Mayores": "Maiorrak", "Mayor": "Maiorra", "Menor": "Minorra", "Séptima": "Zazpigarrena", "Toca una cuerda en pantalla para oír su nota de referencia (suena en bucle hasta que vuelvas a tocarla) y gira la clavija hasta que tu cuerda y la referencia dejen de «batir». Afina siempre subiendo hacia la nota: si te pasas, baja un poco y vuelve a subir.": "Sakatu pantailako hari bat haren erreferentziazko nota entzuteko (behin eta berriz entzungo da berriro sakatu arte), eta biratu giltza zure hariak eta erreferentziak «taupadak» egiteari utzi arte. Afinatu beti notarantz igoz: pasatzen bazara, jaitsi pixka bat eta igo berriro.", "Afinador por micrófono": "Mikrofono bidezko afinagailua", "Usar micrófono": "Erabili mikrofonoa", "Parar micrófono": "Gelditu mikrofonoa", "Toca una cuerda cerca del micrófono": "Jo hari bat mikrofonotik gertu", "No he podido usar el micrófono. Revisa que el navegador tenga permiso (en el móvil: Ajustes → navegador → Micrófono).": "Ezin izan dut mikrofonoa erabili. Egiaztatu nabigatzaileak baimena duela (mugikorrean: Ezarpenak → nabigatzailea → Mikrofonoa).", "No he oído nada. Acerca el instrumento al micrófono y vuelve a probar.": "Ez dut ezer entzun. Hurbildu tresna mikrofonora eta saiatu berriro.", "Escuchando…": "Entzuten…", "¡Suena limpio! Todas las cuerdas se oyen.": "Garbi dago! Hari guztiak entzuten dira.", "Juego de acordes": "Akorde-jokoa", "Reconoce el acorde por su forma o, en modo oído, distingue si suena mayor, menor o de séptima. Una racha de diez seguidas significa que ya lo tienes.": "Ezagutu akordea bere formagatik edo, belarri-moduan, bereizi maiorra, minorra edo zazpigarrena den. Hamar jarraian asmatzen badituzu, menderatuta duzu.", "Por la forma": "Formagatik", "Por el oído": "Belarriz", "racha": "ratxa", "récord": "errekorra", "▶ Escuchar otra vez": "▶ Entzun berriro", "¡Bien!": "Ondo!", "Sonidos: FluidR3 GM, de Frank Wen, con licencia CC BY 3.0, vía midi-js-soundfonts.": "Soinuak: FluidR3 GM, Frank Wenena, CC BY 3.0 lizentziarekin, midi-js-soundfonts bidez.", "y": "eta", "Empieza aquí": "Hasi hemen", "Cinco minutos para entender los diagramas y saber qué hacer con cada mano. Las letras turquesas del diagrama explican cada elemento; los números naranjas son siempre los dedos. Toca cualquier diagrama para oírlo.": "Bost minutu diagramak ulertzeko eta esku bakoitzarekin zer egin jakiteko. Diagramako letra turkesek elementu bakoitza azaltzen dute; zenbaki laranjak beti hatzak dira. Sakatu edozein diagrama entzuteko."};
 const K={'mayor':'maiorra','menor':'minorra','séptima':'zazpigarrena','mayor con séptima mayor':'maiorra, zazpigarren maiorrarekin'};
 const T={'Afinada':'Afinatuta','Grave: aprieta la clavija':'Baxuegi: estutu giltza','Aguda: afloja la clavija':'Altuegi: askatu giltza'};
 const RX=[[/^(\d+) de (\d+) lecciones completadas$/,(m,a,b)=>`${a}/${b} ikasgai eginda`],[/^Lección (\d+): (.+)$/,(m,a,b)=>`${a}. ikasgaia: ${b}`],[/^Cuerda (\d)$/,(m,a)=>`${a}. haria`],
