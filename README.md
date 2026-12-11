@@ -23,3 +23,7 @@ JO! es una aplicación web gratuita y sin anuncios para dar los primeros pasos c
 - **Android / Chrome**: botón *Instalar* de la propia app, o menú ⋮ → *Instalar aplicación*.
 
 El progreso se guarda en el propio dispositivo.
+
+## Créditos
+
+Sonidos de guitarra: FluidR3 GM, de Frank Wen, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), a través de [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
