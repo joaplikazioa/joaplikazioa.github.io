@@ -216,6 +216,7 @@ section.v{display:none}section.v.on{display:block}
   </div>
 </div></section>
 
+<footer style="padding:18px;text-align:center;font-size:13px;color:var(--mut)">Sonidos: FluidR3 GM, de Frank Wen, con licencia CC BY 3.0, vía midi-js-soundfonts.</footer>
 <script>
 {
 const ES={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
@@ -280,19 +281,20 @@ function diag(name){
 /* ---------- audio ---------- */
 let AC=null,master=null;const bufs={},voices=[];
 function unlock(){try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');a.play().catch(()=>{})}catch(e){}}
-function ctx(){if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}unlock();AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.8;master.connect(comp);comp.connect(AC.destination)}if(AC.state!=='running')AC.resume();return AC}
+function ctx(){if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}unlock();AC=new (window.AudioContext||window.webkitAudioContext)();const comp=AC.createDynamicsCompressor();master=AC.createGain();master.gain.value=.8;master.connect(comp);comp.connect(AC.destination);loadS(S.inst)}if(AC.state!=='running')AC.resume();return AC}
+const SB={},SP={};function loadS(n){if(!AC)return Promise.resolve();return SP[n]||(SP[n]=fetch(n+'.json').then(r=>r.json()).then(j=>Promise.all(Object.entries(j).map(([k,b])=>{const bin=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return new Promise((ok,ko)=>AC.decodeAudioData(bin.buffer,ok,ko)).then(x=>[k,x])}))).then(a=>{SB[n]=Object.fromEntries(a)}).catch(e=>{SP[n]=null}))}
 const hz=m=>440*2**((m-69)/12);
-function ks(m){const ins=I(),k=ins.name+m;if(bufs[k])return bufs[k];const sr=AC.sampleRate,len=Math.floor(sr*ins.dur),N=Math.max(2,Math.round(sr/hz(m)-.5)),buf=AC.createBuffer(1,len,sr),y=buf.getChannelData(0);
+function ks(m){const ins=I(),k=ins.name+m,sb=SB[ins.name];if(sb&&sb[m])return sb[m];if(bufs[k])return bufs[k];const sr=AC.sampleRate,len=Math.floor(sr*ins.dur),N=Math.max(2,Math.round(sr/hz(m)-.5)),buf=AC.createBuffer(1,len,sr),y=buf.getChannelData(0);
  let p=0;for(let i=0;i<N;i++){const r=Math.random()*2-1;p=p*.5+r*.5;y[i]=p}
  for(let i=N;i<len;i++)y[i]=ins.decay*.5*(y[i-N]+y[i-N-1]);
  let mx=0;for(let i=0;i<len;i++)mx=Math.max(mx,Math.abs(y[i]));for(let i=0;i<len;i++)y[i]/=mx||1;
  return bufs[k]=buf}
 function pluck(m,t,gain,si){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=ks(m);g.gain.value=gain;s.connect(g);g.connect(master);
  const v=voices[si];if(v){v.g.gain.setTargetAtTime(0,t,.015);try{v.s.stop(t+.2)}catch(e){}}voices[si]={s,g};s.start(t)}
-function strum(name,up=false,t,vel=1){ctx();const man=t==null;t=t??AC.currentTime+.05;const ins=I(),ch=ins.chords[name];if(!ch)return;let idx=ins.midi.map((_,i)=>i).filter(i=>ch.f[i]>=0);
+function strum(name,up=false,t,vel=1,once){ctx();if(t==null&&!once&&!SB[S.inst])return loadS(S.inst).then(()=>strum(name,up,t,vel,1));const man=t==null;t=t??AC.currentTime+.05;const ins=I(),ch=ins.chords[name];if(!ch)return;let idx=ins.midi.map((_,i)=>i).filter(i=>ch.f[i]>=0);
  if(up){idx=idx.reverse();if(ins.midi.length===6)idx=idx.slice(0,4)}
  idx.forEach((i,k)=>pluck(ins.midi[i]+ch.f[i],t+k*ins.dt*(man?2.8:1),vel*(up?.55:.8)/Math.sqrt(idx.length)*1.6,i))}
-function arpeggio(name){ctx();const ins=I(),ch=ins.chords[name],t=AC.currentTime+.02;let k=0;ins.midi.forEach((m,i)=>{if(ch.f[i]>=0)pluck(m+ch.f[i],t+(k++)*.28,.6,i)})}
+function arpeggio(name,once){ctx();if(!once&&!SB[S.inst])return loadS(S.inst).then(()=>arpeggio(name,1));const ins=I(),ch=ins.chords[name],t=AC.currentTime+.02;let k=0;ins.midi.forEach((m,i)=>{if(ch.f[i]>=0)pluck(m+ch.f[i],t+(k++)*.28,.6,i)})}
 function click(t,acc){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(acc?.5:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
 
 /* ---------- practice ---------- */
@@ -434,7 +436,7 @@ $('qm').onclick=e=>{const m=e.target.dataset.m;if(!m)return;qm=m;qs=0;document.q
 const VIEWS=['practicar','lecciones','acordes','afinador','juego'];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='practicar';VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v!=='practicar')stop();if(v!=='afinador')stopRef();if(v==='juego'&&!qa)newQ()}
-function setInst(i){stop();stopRef();S.inst=i;save();voices.length=0;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.i===i));
+function setInst(i){stop();stopRef();S.inst=i;save();loadS(i);voices.length=0;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.i===i));
  fillSrc();showIdle();drawPat();fillMin();drawLessons();drawChords();drawStrs();qa=null;qs=0;if(location.hash==='#juego')newQ()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setInst(b.dataset.i));
 addEventListener('hashchange',route);
