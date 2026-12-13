@@ -703,7 +703,15 @@ const SONGS=[
  {id:'grace',mel:'D4 G4:2 B4:.5 G4:.5 B4:2 A4 G4:2 E4 D4:2 D4 G4:2 B4:.5 G4:.5 B4:2 A4 D5:3',t:'Amazing Grace',o:['John Newton, 1779','John Newton, 1779','John Newton, 1779'],m:3,bpm:78,txt:`[G]Amazing [G]grace! How [C]sweet the [G]sound
 [G]That saved a [G]wretch like [D]me! [D]
 [G]I once was [G]lost, but [C]now am [G]found;
-[G]Was blind, but [D]now I [G]see. [G]`}];
+[G]Was blind, but [D]now I [G]see. [G]`},
+ {id:'clementine',mel:'C4:.75 C4:.25 C4 G3 E4:.75 E4:.25 E4 C4 C4:.75 E4:.25 G4 G4 F4:.75 E4:.25 D4:2 D4:.75 E4:.25 F4 F4 E4:.75 D4:.25 E4 C4 C4:.75 E4:.25 D4 G3 B3:.75 D4:.25 C4:3',t:'Oh My Darling, Clementine',o:['Percy Montrose, 1884','Percy Montrose, 1884','Percy Montrose, 1884'],m:3,bpm:96,txt:`[C]In a cavern, [C]in a canyon,
+[C]excavating [G7]for a mine,
+[G7]dwelt a miner, [C]forty-niner,
+[G7]and his daughter [C]Clementine.
+[C]Oh my darling, [C]oh my darling,
+[C]oh my darling [G7]Clementine,
+[G7]you are lost and [C]gone forever,
+[G7]dreadful sorry, [C]Clementine.`}];
 function parseSong(txt,m){const bars=[];txt.split('\n').forEach((ln,li)=>{const pre=ln.split('[')[0];if(pre.trim())bars.push({c:bars.length?bars[bars.length-1].c:'',b:m,txt:pre,line:li});
  const re=/\[([^\]:]*)(?::(\d+(?:\.5)?))?\]([^\[]*)/g;let x;while(x=re.exec(ln))bars.push({c:x[1].trim(),b:Math.min(16,Math.max(.5,+(x[2]||m))),txt:x[3],line:li})});return bars}
 const allSongs=()=>[...SONGS,...(S.my||[]).map(x=>({...x,o:['Tuya','Zurea','Yours'],mine:1}))];
